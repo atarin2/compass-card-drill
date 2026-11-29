@@ -391,12 +391,6 @@ a.primary,a.sub{display:flex;align-items:center;justify-content:center;text-deco
 .vtb em{font-style:normal;font-family:var(--f-num);color:var(--muted)}
 .vtb i{font-style:normal;font-family:var(--f-num);font-weight:700;border-radius:6px;padding:3px 0;min-width:0}
 .vtb i.o{background:color-mix(in srgb,var(--ok) 18%,var(--surface));color:var(--ok)}.vtb i.x{background:color-mix(in srgb,var(--ng) 14%,var(--surface));color:var(--ng)}
-/* ポストに付ける結果の画像と、そのボタン */
-.vcard{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#1b1a4a;aspect-ratio:16/9;display:grid;place-items:center}
-.vcard img{display:block;width:100%;height:100%}.vcard .note{color:#c5cbee}
-button.share{width:100%;font-family:inherit}
-a.share.mini,:root[data-theme="dark"] a.share.mini{display:flex;align-items:center;justify-content:center;min-height:46px;padding:11px 8px;font-size:14.5px;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) a.share.mini{background:var(--surface);color:var(--ink)}}
 @media (max-width:350px){.vtb{font-size:10px;gap:2px}.vsb{padding:5px 9px}.vch .vn{font-size:12px}}
 @media (max-height:600px){.vsb{padding:3px 10px}.vsb b{font-size:21px}.vsb .sd>div{min-height:24px}.vmsg{min-height:36px}.vmsg .va{font-size:14.5px}.vmsg .sub{min-height:36px;padding:4px 12px}.vch .vn{font-size:12px;line-height:1.25}.vch-nu button{font-size:26px}.vcount{font-size:76px}.vq{padding:6px 10px}}
 @media (max-height:500px){.vch{gap:6px}.vch-nm button,.vch-nu button{height:46px}.vch-kd button{--h:48px}.vch .vn{-webkit-line-clamp:2}.vsb .sd>small{font-size:10.5px}.vmsg{min-height:32px}.vmsg .sub{min-height:32px}.vq.vtx p{font-size:14px;line-height:1.35}.vcount{font-size:56px}.vintro{gap:8px}}
@@ -654,7 +648,7 @@ const CARDS = [
 // ご意見（フィードバック）から直した項目は、文の先頭に 💬 を付ける。更新履歴で「ご意見から」の印が付き、設定の「ご意見から直した件数」にも数えられる
 const FB_MARK="💬";
 const UPDATES=[
-["2026/11/29",["「早押しクイズ」を追加：10問を4択（または2択）で答えます。正解で50点、早く答えるほど最大50点が足されます（1問10秒）","問題は5種類：だんだん見えてくる絵からカードを当てる／1文字ずつ出る効果からカードを当てる／カードのCTを当てる／CT○秒のカードをさがす／CTが長いほうを選ぶ","「コンピューターと対戦」：相手の強さを4段階から選んで、早押しで勝負できます","「挑戦状」：結果の画面からXにポストしたりリンクを送ったりすると、開いた人が同じ10問で、あなたの記録と対戦できます（名前は入りません）。ポストに付けられる結果の画像も作れます","「今日の10問」：毎日0時に変わる、みんな同じ問題です。記録に残るのは1日1回、最初の挑戦だけ","Xへのポストを新しく：どのモードの結果でも、結果の画像を付けてポストできるように（iPhoneなどは「画像つきでポストする」、パソコンは「画像を保存」）。文も短くしました","リンクだけを貼ったときに出る絵を大きく","成績に早押しクイズの記録を追加。プライバシーポリシーに挑戦状の説明を追加"]],
+["2026/11/29",["「早押しクイズ」を追加：10問を4択（または2択）で答えます。正解で50点、早く答えるほど最大50点が足されます（1問10秒）","問題は5種類：だんだん見えてくる絵からカードを当てる／1文字ずつ出る効果からカードを当てる／カードのCTを当てる／CT○秒のカードをさがす／CTが長いほうを選ぶ","「コンピューターと対戦」：相手の強さを4段階から選んで、早押しで勝負できます","「挑戦状」：結果の画面からXにポストしたりリンクを送ったりすると、開いた人が同じ10問で、あなたの記録と対戦できます（名前は入りません）。ポストに付けられる結果の画像も作れます","「今日の10問」：毎日0時に変わる、みんな同じ問題です。記録に残るのは1日1回、最初の挑戦だけ","Xへのポストを新しく：文を短くしました。ポストのリンクの所に、モードごとの大きな絵が出ます。絵を押すと、このアプリのそのモードが開きます","成績に早押しクイズの記録を追加。プライバシーポリシーに挑戦状の説明を追加"]],
 ["2026/11/26",["「ご意見・不具合の報告」を追加：設定・ホームの下・カードのくわしい画面から、使いにくい点やCT・データの間違いをその場で送れます","入力は「使いやすさ・種類・ひとこと」だけ。状況（アプリの版・画面と練習モード・端末とブラウザの種類・ホーム画面から開いたか）は自動で付き、送る前に毎回表示します。名前・メールアドレス・成績は送りません","結果の画面で、ときどき使いやすさをお聞きします（閉じれば、しばらく出ません）","ご意見から直した項目には、この更新履歴で「ご意見から」の印を付けてお知らせします","お問い合わせとプライバシーポリシーを更新","カード一覧の検索欄の案内文が、途中で切れていたのを修正"]],
 ["2026/11/25",["画面を大きく作り直し：下のタブ（練習・カード・成績・設定）で切り替え","モードを選ぶと、そのモードの設定だけが出るように（範囲と問題数もモードごとに）","練習中のカード絵を大きくし、どの大きさの画面でもスクロールなしで収まるように","秒数クイズに「4択」「カードの種類で絞る」「苦手を多めに」を追加","「成績」を追加：カードの覚えた度、苦手なカード、連続日数、最近の結果","カード一覧：画像で並べる表示、秒数や状態での絞り込み、CTごとの見出し。検索は空白・大文字小文字・ひらがなカタカナの違いを気にせず探せます","カードを押すと、効果・キャラのCT短縮・短縮名などをまとめて見られるように","設定に「データの引っ越し」を追加（別の端末やホーム画面のアイコンへ移せます）","「続きから」を秒数クイズとカード名で別々に保存","カード名の「あとで」が、一周すると必ず消えていたのを修正","BGMは練習を始めたときだけ流し、🔊はどの画面にも表示","🎤で「ゼロ秒」も読み取れるように","結果の画面でも短縮名を表示"]],
 ["2026/11/24",["「ホーム画面に追加」の案内が練習中も残り、画面に収まらなくなる問題を修正（案内はホームだけに表示）","「あとで」を付けてスキップすると保存されない問題を修正","スキップがある回は、ベストの記録とポストの称号の対象外に（ポストには答えた数を表示）","「間違えた・あとでのカード」の枚数を、実際に出題される枚数に合わせました","復習のあとの「もう一度」で、同じカードをもう一度出すように","CT短縮で切り捨ての答えが不正解になることがある問題を修正（アーチャーの「集う者達」）","自分の音源の読み込み中に報告練習・ガードを始めると、ホームに戻される問題を修正","パソコンの結果画面でEnterキーを押すと、間違いの回数が増える問題を修正","小数で答えるテンキー・長い効果の文・🎤と入力欄が、小さい画面でも収まるように調整"]],
@@ -871,7 +865,7 @@ function prefs(){
         <p>文字のデザイン（フォント）をGoogle Fontsから読み込んでいるため、表示するときに端末のIPアドレスなどがGoogleに送られます（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Googleのプライバシーポリシー</a>）。</p>
         <p>「データの引っ越し」の文字は端末の中で作られ、自分で貼り付けたところ以外には送られません。</p>
         <p>「ご意見・不具合の報告」は、自分で「送る」を押したときだけ送られます。送られるのは、<b>書いた内容</b>（使いやすさ・種類・ひとこと）と、状況を知るための<b>自動情報</b>（アプリの版、開いていた画面と練習モード、端末とブラウザの種類、画面の大きさ、ホーム画面のアイコンから開いたかどうか。カードの報告では、そのカードの名前とCTなどのデータ）です。<b>名前・メールアドレス・成績・短縮名は送りません</b>（ひとことに自分で書いた場合を除きます）。いっしょに送られる内容は、送る前に毎回表示します。送信にはGoogleフォームを使っていて、内容はGoogleのサービスを通って作った人に届きます（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Googleのプライバシーポリシー</a>）。</p>
-        <p>「早押しクイズ」の<b>挑戦状のリンク</b>には、出題された問題と、自分が選んだ答え・答えるまでの時間が入ります。<b>名前などの個人の情報は入りません。</b>リンクと結果の画像は端末の中で作られ、自分でポストしたり送ったりした相手にだけ伝わります。作った人のところには届きません。</p>
+        <p>「早押しクイズ」の<b>挑戦状のリンク</b>には、出題された問題と、自分が選んだ答え・答えるまでの時間が入ります。<b>名前などの個人の情報は入りません。</b>リンクは端末の中で作られ、自分でポストしたり送ったりした相手にだけ伝わります。作った人のところには届きません。</p>
         <p class="env-claude">このページはclaude.ai上で公開しているため、ページの配信についてはclaude.ai（Anthropic）のプライバシーポリシーも適用されます。</p><p class="env-web">このページはGitHub Pagesで公開しているため、ページの配信についてはGitHubのプライバシーポリシーも適用されます。</p></div></details>
     </section>`;
   keep.forEach(id=>{const x=id&&document.getElementById(id);if(x)x.open=true});
@@ -1015,12 +1009,11 @@ function drawFlash(){
   if(f.i>=f.deck.length){
     setScr("result");store.set("resumeF",null);
     const left=madaCards().length,ch=cheerCard(),ask=fbAskHtml(!!ch);
-    const quick=f.total-f.marked.size,S={post:()=>`🃏 カード名チェック\n${f.total}枚中${quick}枚、すぐ名前が出た！\n\nカードの名前、言える？👇 #コンパスCTドリル`,
-      card:{kind:"flash",mode:"カード名",title:"カード名チェック",sub:`${f.total}枚を見た`,big:String(quick),unit:"枚",stat:"すぐ名前が出たカード",bar:{o:quick,x:f.marked.size,s:0},barT:["すぐ分かった","あとで",""],cta:"カードの名前、言える？",cta2:"カード秒数ドリルで練習"}};
+    const quick=f.total-f.marked.size,S={url:MODE_URL.flash,post:`🃏 カード名チェック\n${f.total}枚中${quick}枚、すぐ名前が出た！\n\nカードの名前、言える？👇 #コンパスCTドリル`};
     view.innerHTML=`<h2>おつかれさま</h2><section class="panel m-learn"><div class="kpi"><div><b>${f.total}</b>見た枚数</div><div><b>${f.total-f.marked.size}</b>すぐ分かった</div><div><b>${f.marked.size}</b>あとで</div></div></section>${ch}
       ${left?`<button class="primary" id="fMada" type="button">「あとで」の${left}枚をもう一度</button>`:`<p class="note">「あとで」のカードはありません。</p>`}
       <div class="two"><button class="sub" id="fAgain" type="button">はじめから</button><button class="sub" data-go="home" type="button">ホームへ</button></div>
-      <h3>結果をポストする</h3>${shareHtml(S)}${ask}`;shareBind(S);
+      ${shareHtml(S)}${ask}`;
     $("#fAgain").onclick=()=>startFlash(f.mada&&left>0);const m=$("#fMada");if(m)m.onclick=()=>startFlash(true);return}
   setScr("play");saveFlash();
   const c=f.deck[f.i];
@@ -1102,13 +1095,13 @@ function tResult(){stopTimer();stopMic();const g=tgame,L=g.log,up=g.kind==="up";
   const r=score(L),wrong=L.filter(x=>!x.ok),sk=L.length<g.qs.length?g.qs.length-L.length:0;
   recHist({m:g.kind,pct:r.pct,n:L.length,o:r.ok.length,c:up?rangeName(settings.repRange):""});
   const ch=cheerCard(),ask=fbAskHtml(!!ch);
-  const TA=up?"次に上がる時間、すぐ言える？":"ガードが切れる時間、すぐ言える？",TM=up?"報告練習":"ガード",S={post:row=>shareText(up?"📣":"🛡",TM,"",g.seq,L.length,r.ok.length,r.pct,r.avg,TA,row),card:pracCard(g.kind,TM,"",g.seq,L,r,TA)};
+  const S={url:MODE_URL[g.kind],post:shareText(up?"📣":"🛡",up?"報告練習":"ガード","",g.seq,L.length,r.ok.length,r.pct,r.avg,up?"次に上がる時間、すぐ言える？":"ガードが切れる時間、すぐ言える？")};
   view.innerHTML=`<div class="screen ${up?"m-rep":"m-grd"}"><h2>${up?"報告練習":"ガード"}の結果</h2>${resHead(r,L.length,sk)}${ch}
     ${wrong.length?`<button class="primary" id="tRetry" type="button">間違えた${wrong.length}枚をもう一度</button>`:""}
     <div class="two"><button class="sub" id="tAgain" type="button">もう一度</button><button class="sub" data-go="home" type="button">ホームへ</button></div>
-    <h3>結果をポストする</h3>${shareHtml(S)}${ask}
+    ${shareHtml(S)}${ask}
     ${wrong.length?`<h3>間違えたカード</h3><div class="rows">${wrong.map(x=>rowHtml(x.q.card,`${mmss(x.q.at)}に使用 → 正解 ${x.q.ans%60}秒（あなた ${x.v}秒）`,true,x.q.d)).join("")}</div>`:""}</div>`;
-  shareBind(S);$("#tAgain").onclick=()=>startTime(g.kind);const t=$("#tRetry");if(t)t.onclick=()=>startTime(g.kind,wrong.map(x=>x.q.card))}
+  $("#tAgain").onclick=()=>startTime(g.kind);const t=$("#tRetry");if(t)t.onclick=()=>startTime(g.kind,wrong.map(x=>x.q.card))}
 // 音声入力（対応ブラウザのみ。「2分4秒」「2:04」「204」などを読み取る）
 // iPhoneのChromeなどはボタンがあっても音声認識が動かないので、Safari以外では出さない
 const IOS_DEV=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
@@ -1164,7 +1157,7 @@ const rangeName=r=>+r===-1?"画像あり":r===30?"上位30":r===60?"上位60":"�
 // iPhoneはXアプリを直接開く（twitter://）。アプリが開かなかったらXの投稿画面をブラウザで開く。Android・PCはXの投稿画面（Androidはアプリで開く）
 const IS_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 function shareBtn(text,url,label,o){o=o||{};const body=o.noTag?text:text+"\n#コンパスCTドリル";const u="https://x.com/intent/post?text="+encodeURIComponent(body+"\n")+"&url="+encodeURIComponent(url||SITE_URL);
-  return `<a class="share${o.mini?" mini":""}" href="${u}"${IN_APP?"":` target="_blank" rel="noopener"`} data-share="${esc(body)}"${url?` data-url="${esc(url)}"`:""}>${label||"𝕏 結果をポストする"}</a>`}
+  return `<a class="share" href="${u}"${IN_APP?"":` target="_blank" rel="noopener"`} data-share="${esc(body)}"${url?` data-url="${esc(url)}"`:""}>${label||"𝕏 結果をポストする"}</a>`}
 // うまく開けない場面（Xアプリ内のブラウザなど）のために、文をコピーしてXに貼り付ける窓を出す
 function shareFallback(a,inApp){if($("#shareM"))return;const t=a.dataset.share+"\n"+(a.dataset.url||SITE_URL);
   document.body.insertAdjacentHTML("beforeend",`<div class="cheerm" id="shareM" role="dialog" aria-modal="true" style="animation-delay:0s"><div class="cheerc"><div class="ct">${inApp?`<b><i>アプリの中で開いているため</i><i>投稿画面が開かないことがあります</i></b><span><i>開かないときは、文をコピーして</i><i>Xの投稿に貼り付けてください</i></span>`:`<b><i>Xの投稿画面が開かないときは</i><i>文をコピーして貼り付けてください</i></b>`}</div>
@@ -1184,12 +1177,14 @@ view.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a.
   location.href="twitter://post?message="+encodeURIComponent(a.dataset.share+"\n"+(a.dataset.url||SITE_URL));
   // アプリが開かなかったときだけ、サイトに留まったままコピーの窓を出す（勝手にブラウザのXへは移らない）
   setTimeout(()=>{if(done()||document.hidden)return;shareFallback(a)},2500)});
+// ポストに入れるリンク（モードごとの小さなページ）。Xに貼るとそのモードの絵が出て、開くとアプリ本体のそのモードへ移る
+const MODE_URL={quiz:"https://atarin2.github.io/compass-card-drill/q/",flash:"https://atarin2.github.io/compass-card-drill/n/",up:"https://atarin2.github.io/compass-card-drill/r/",end:"https://atarin2.github.io/compass-card-drill/g/"};
 // ポストの文に入れる、1問ずつの結果（🟢正解 🔴不正解 ⚪スキップ。20問まで、10個ごとに改行）
 function seqGrid(seq){if(!seq||seq.length>20)return"";const m={o:"🟢",x:"🔴",s:"⚪"};const a=[...seq].map(c=>m[c]);return a.length>10?a.slice(0,10).join("")+"\n"+a.slice(10).join(""):a.join("")}
-// 称号：[絵文字, 名前, 画像での色]
-const rankOf=pct=>pct===100?["🏆","CTマスター","#ffd75e"]:pct>=80?["🥇","CT上級者","#46d496"]:pct>=50?["🥈","CT中級者","#8fb8ff"]:["🥉","CT見習い","#c5cbee"];
-// ポストの文（短く）。row＝○×の並びを入れるか（画像を付けないときだけ入れる）、ask＝最後の呼びかけ。スキップがある回は称号の代わりに答えた数を出す
-function shareText(icon,mode,cond,seq,n,okN,pct,avg,ask,row){const sk=[...(seq||"")].filter(x=>x==="s").length,R=rankOf(pct),g=row?seqGrid(seq):"";
+// 称号：[絵文字, 名前]
+const rankOf=pct=>pct===100?["🏆","CTマスター"]:pct>=80?["🥇","CT上級者"]:pct>=50?["🥈","CT中級者"]:["🥉","CT見習い"];
+// ポストの文（短く）。ask＝最後の呼びかけ。スキップがある回は称号の代わりに答えた数を出す
+function shareText(icon,mode,cond,seq,n,okN,pct,avg,ask){const sk=[...(seq||"")].filter(x=>x==="s").length,R=rankOf(pct),g=seqGrid(seq);
   return `${icon} ${mode}${cond?`（${cond}）`:""}\n${sk?"答えた中の正解率":"正解率"}${pct}%${okN?`・平均${fmt(avg)}秒`:""}\n${sk?`📝 ${n+sk}問中${n}問に回答`:`${R[0]} ${R[1]}`}${g?"\n"+g:""}\n\n${ask}👇 #コンパスCTドリル`}
 // ---- 応援コードのお願い（結果画面に控えめに。初回は出さず、閉じたら3日後、入力済みなら二度と出さない） ----
 const CHEER_GAP=3*24*3600*1000;
@@ -1473,85 +1468,17 @@ function vsResult(){const g=vs;clearTimeout(g.auto);clearInterval(g.timer);
   track("vs-end-"+g.kind+(g.kind==="cpu"?"-"+g.lv:""),"早押しクイズが終わる");
   const again=()=>{if(g.kind==="cpu")vsCpu();else vsStart(Object.assign({},g.src,{rec:false,official:false}))};
   vsResView({qs:g.qs,me:g.me,op:g.opm,name:g.name,who:g.who,enc:g.enc,cond:g.cond,day:g.day,badge,note,again,againT:g.kind!=="cpu"&&g.day?"もう一度（記録なし）":"もう一度対戦"})}
-// ---- ポストに付ける結果の画像（端末の中で作る。横1200×たて675のJPEG）。どのモードの結果画面でも使う ----
-// スマホで「画像つきの共有」ができるか（iPhoneのSafariなど）。パソコンは画像を保存して自分で付けてもらう
-let vsCanImgV=null;
-function vsCanImg(){if(vsCanImgV===null){try{vsCanImgV=!IN_CLAUDE&&(IOS_DEV||/Android/.test(navigator.userAgent))&&typeof navigator.share==="function"&&!!navigator.canShare&&navigator.canShare({files:[new File([new Blob(["x"],{type:"image/png"})],"a.png",{type:"image/png"})]})}catch(e){vsCanImgV=false}}return vsCanImgV}
-// モードごとの色（[帯やラベルの色, 背景の右下の色]）
-const CARD_COL={quiz:["#ff6a9a","#4a1238"],flash:["#76a6ff","#12305e"],up:["#5bd081","#0f3a2a"],end:["#f0b144","#3d2a08"],vs:["#b79aff","#2c1560"]};
-// o＝{kind:モード（色を決める）, mode:右上の名前, title:大きな見出し, tcol:見出しの色, sub:見出しの下の1行, big:大きな数字, unit:数字の単位, stat:数字の下の1行,
-//     cells:[{ok:true/false/null(スキップ), t:下に出す文字}]（20個まで）, bar:{o,x,s}と barT:[名前3つ]（cells がないときの棒）, cta:下の帯の左, cta2:下の帯の右}
-async function resCard(o){
-  const W=1200,H=675,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
-  const F={d:'"Dela Gothic One","Hiragino Sans","Yu Gothic",sans-serif',b:'"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif',n:'"Chakra Petch","SF Mono",ui-monospace,monospace'};
-  const col=CARD_COL[o.kind]||CARD_COL.quiz,site="カード秒数ドリル",cells=o.cells&&o.cells.length&&o.cells.length<=20?o.cells:null,bar=o.bar||{o:0,x:0,s:0},barT=o.barT||["正解","不正解","スキップ"],ink="#1a0f3a",dim="#c5cbee";
-  // 文字のデザイン（フォント）を読み込んでから描く。読み込めないときは端末の文字で描く
-  try{if(document.fonts&&document.fonts.load){const all=[site,o.mode,o.title,o.sub,o.stat,o.cta,o.cta2,o.unit,barT.join(""),(cells||[]).map(c=>c.t).join("")].join("");
-    await Promise.race([Promise.all([document.fonts.load('400 40px "Dela Gothic One"',all),document.fonts.load('700 40px "Zen Kaku Gothic New"',all),document.fonts.load('900 40px "Zen Kaku Gothic New"',all),document.fonts.load('700 40px "Chakra Petch"',"0123456789.%")]),new Promise(r=>setTimeout(r,2500))])}}catch(e){}
-  const icon=await new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);setTimeout(()=>r(null),2000);im.src="fx/icon-ct.png"});
-  const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
-  const tx=(s,a,b,font,c,al)=>{x.font=font;x.fillStyle=c;x.textAlign=al||"left";x.fillText(s,a,b)};
-  // 幅に入る大きさまで文字を小さくする／入らない文は「…」で切る
-  const fit=(s,font,size,max,min)=>{for(;size>min;size-=4){x.font=font.replace("#",size);if(x.measureText(s).width<=max)break}return font.replace("#",size)};
-  const cut=(s,font,max)=>{x.font=font;if(x.measureText(s).width<=max)return s;while(s.length>1&&x.measureText(s+"…").width>max)s=s.slice(0,-1);return s+"…"};
-  // 背景（こん色からモードの色へ）と、ななめの帯のかざり
-  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#131a3d");g.addColorStop(1,col[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
-  x.save();x.globalAlpha=.06;x.fillStyle="#fff";x.translate(820,-120);x.rotate(.38);x.fillRect(0,0,170,1100);x.fillRect(250,0,60,1100);x.restore();
-  // 上の行：アイコンとサイト名、右にモード名
-  if(icon){x.save();rr(56,40,68,68,16);x.clip();x.drawImage(icon,56,40,68,68);x.restore()}
-  tx(site,icon?140:56,88,`400 36px ${F.d}`,"#ffffff");
-  x.font=`700 28px ${F.b}`;const mw=x.measureText(o.mode).width+44;x.fillStyle=col[0];rr(W-56-mw,46,mw,56,28);x.fill();tx(o.mode,W-56-mw/2,84,`700 28px ${F.b}`,ink,"center");
-  // 右：大きな数字。左：見出しと1行
-  x.font=`900 60px ${F.b}`;const pw=x.measureText(o.unit).width,nf=fit(o.big,`700 #px ${F.n}`,210,520,90);tx(o.unit,W-56,318,`900 60px ${F.b}`,"#ffffff","right");tx(o.big,W-56-pw-8,318,nf,"#ffffff","right");
-  x.font=nf;const left=W-56-pw-8-x.measureText(o.big).width-40-56;
-  tx(o.title,56,268,fit(o.title,`400 #px ${F.d}`,100,left,44),o.tcol||"#ffffff");if(o.sub)tx(cut(o.sub,`700 34px ${F.b}`,left),58,336,`700 34px ${F.b}`,dim);
-  if(o.stat)tx(o.stat,W-56,372,`700 28px ${F.b}`,dim,"right");
-  // 1問ごとの○×（10問までは大きく、20問までは2段、それより多いときは棒）
-  const mark=(c,mx,my,r,lw)=>{x.strokeStyle=c.ok?"#46d496":c.ok===false?"#ff7a68":"#8e95ab";x.lineWidth=lw;x.lineCap="round";x.beginPath();if(c.ok)x.arc(mx,my,r,0,Math.PI*2);else if(c.ok===false){x.moveTo(mx-r+2,my-r+2);x.lineTo(mx+r-2,my+r-2);x.moveTo(mx+r-2,my-r+2);x.lineTo(mx-r+2,my+r-2)}else{x.moveTo(mx-r+3,my);x.lineTo(mx+r-3,my)}x.stroke()};
-  const box=(c,cx,cy,w,h)=>{x.fillStyle=c.ok?"rgba(70,212,150,.16)":c.ok===false?"rgba(255,122,104,.14)":"rgba(255,255,255,.08)";rr(cx,cy,w,h,18);x.fill();x.strokeStyle=c.ok?"#46d496":c.ok===false?"#ff7a68":"#8e95ab";x.lineWidth=3;rr(cx,cy,w,h,18);x.stroke()};
-  const gap=12,cw=(W-112-gap*9)/10;
-  if(cells&&cells.length<=10)cells.forEach((c,i)=>{const cx=56+i*(cw+gap),cy=412,mx=cx+cw/2,num=/^[\d.]+$/.test(c.t||"");box(c,cx,cy,cw,118);mark(c,mx,cy+(c.t?46:59),23,9);
-    if(c.t)tx(c.t,mx,cy+(num?104:100),num?`700 30px ${F.n}`:`700 17px ${F.b}`,c.ok?"#ffffff":c.ok===false?"#ffb3a8":dim,"center")});
-  else if(cells)cells.forEach((c,i)=>{const cx=56+(i%10)*(cw+gap),cy=408+Math.floor(i/10)*66;box(c,cx,cy,cw,56);mark(c,cx+cw/2,cy+28,13,6)});
-  else{const n=bar.o+bar.x+bar.s||1,bw=W-112;x.save();rr(56,424,bw,54,27);x.clip();let bx=56;[[bar.o,"#46d496"],[bar.x,"#ff7a68"],[bar.s,"#8e95ab"]].forEach(([v,c])=>{x.fillStyle=c;x.fillRect(bx,424,bw*v/n+1,54);bx+=bw*v/n});x.restore();
-    tx([[bar.o,barT[0]],[bar.x,barT[1]],[bar.s,barT[2]]].filter(v=>v[0]).map(v=>`${v[1]} ${v[0]}`).join("　　"),56,526,`700 30px ${F.b}`,dim)}
-  // 下の帯
-  x.fillStyle=col[0];x.fillRect(0,H-104,W,104);x.font=`700 30px ${F.b}`;const c2=x.measureText(o.cta2||"").width;
-  tx(o.cta,56,H-36,fit(o.cta,`400 #px ${F.d}`,44,W-112-c2-40,24),ink);if(o.cta2)tx(o.cta2,W-56,H-40,`700 30px ${F.b}`,ink,"right");
-  const blob=await new Promise(r=>cv.toBlob(r,"image/jpeg",.92));if(!blob)throw new Error("no image");
-  if(resCard.url)URL.revokeObjectURL(resCard.url);const url=resCard.url=URL.createObjectURL(blob);
-  let file=null;try{file=new File([blob],"ct-drill.jpg",{type:"image/jpeg"})}catch(e){}
-  return{blob,file,url}}
-// 練習モード（秒数クイズ・報告練習・ガード）の画像のもと。L＝答えた記録、r＝score(L)、ask＝下の帯の呼びかけ
-function pracCard(kind,mode,cond,seq,L,r,ask){const s=[...(seq||"")],sk=s.filter(c=>c==="s").length,n=L.length,R=rankOf(r.pct);let i=0;
-  return{kind,mode,title:sk?"練習の記録":R[1],tcol:sk?"#ffffff":R[2],sub:sk?`${n+sk}問中${n}問に回答`:cond,big:String(r.pct),unit:"%",stat:`正解 ${r.ok.length} / ${n}`+(r.ok.length?`　平均 ${fmt(r.avg)}秒`:""),
-    cells:s.length&&s.length<=20?s.map(c=>{if(c==="s")return{ok:null,t:"スキップ"};const x=L[i++];return{ok:c==="o",t:c==="o"&&x?(x.ms/1000).toFixed(1):""}}):null,bar:{o:r.ok.length,x:n-r.ok.length,s:sk},cta:ask,cta2:"カード秒数ドリルで練習"}}
-// 結果画面の「ポスト」の部品。S＝{post:row=>文（row＝○×の並びを入れるか）, url:リンク（なければサイト）, card:画像のもと, label:主ボタンの名前, ev:集計の名前, copy:「リンクをコピー」を出すか}
-function shareHtml(S){const cp=S.copy?`<button type="button" class="sub" id="vsCopy">🔗 リンクをコピー</button>`:"";
-  return `<figure class="vcard" id="shCard"><span class="note">ポスト用の画像を作っています…</span></figure>`+(vsCanImg()
-    ?`<button type="button" class="share" id="shImg" disabled>𝕏 画像つきでポストする</button><div class="${cp?"two":"stack"}">${shareBtn(S.post(true),S.url,"文だけでポスト",{noTag:true,mini:true})}${cp}</div>
-      <p class="note">共有の画面で「X」を選ぶと、画像と文が入ります。文が入らないときは貼り付けてください（文はコピーしてあります）。画像は長押しで保存もできます。</p>`
-    :`${shareBtn(S.post(true),S.url,S.label||"𝕏 結果をポストする",{noTag:true})}<div class="${cp?"two":"stack"}"><a class="sub" id="shSave" download="ct-drill.jpg">画像を保存</a>${cp}</div>
-      <p class="note">保存した画像をポストに付けると、結果がひと目で伝わります。</p>`)}
-// 画像は作るのに少し時間がかかるので、できてから画面に入れる（そのあいだに別の画面へ行っていたら何もしない）
-function shareBind(S){const link=S.url||SITE_URL,ev=S.ev||"share",tok=shareBind.tok=(shareBind.tok||0)+1,here=()=>shareBind.tok===tok&&scr==="result"&&$("#shCard");let card=null;
-  resCard(S.card).then(c=>{if(!here())return;card=c;$("#shCard").innerHTML=`<img src="${c.url}" alt="結果の画像">`;
-    const b=$("#shImg");if(b){if(c.file)b.disabled=false;else b.remove()}const s=$("#shSave");if(s)s.href=c.url}).catch(()=>{if(!here())return;$("#shCard").remove();["#shImg","#shSave"].forEach(k=>{const e=$(k);if(e)e.remove()})});
-  const fail=()=>toast("共有を開けませんでした。画像を長押しして保存してください");
-  const ib=$("#shImg");if(ib)ib.onclick=()=>{if(!card||!card.file)return;const t=S.post(false)+"\n"+link;
-    try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}
-    track(ev+"-img","結果をポスト（画像つき）");
-    try{navigator.share({files:[card.file],text:t}).catch(e=>{if(!e||e.name!=="AbortError")fail()})}catch(e){fail()}};
-  const sv=$("#shSave");if(sv)sv.onclick=e=>{if(!card){e.preventDefault();return}track(ev+"-save","結果の画像を保存")}}
+// ---- 結果画面の「ポスト」のボタン。S＝{post:文, url:リンク, label:ボタンの名前, copy:「リンクをコピー」を出すか} ----
+// 押すと、文とリンクが入ったXの投稿画面が開く。ポストすると、リンクの所にモードごとの絵が出て、その絵を押した人がこのアプリを開ける
+// （画像をポストに付けると、絵を押してもアプリに飛べなくなるので、画像は付けない）
+function shareHtml(S){return `${shareBtn(S.post,S.url,S.label||"𝕏 結果をポストする",{noTag:true})}${S.copy?`<button type="button" class="sub" id="vsCopy">🔗 リンクをコピー</button>`:""}`}
 // 結果の画面。R＝{qs,me,op,name,who,cond,day,enc,badge,note,again,againT,quiet}（who＝ポストの文での相手の呼び方、enc＝リンクの作り方、quiet＝応援コードやご意見のお願いを出さない）
 function vsResView(R){setScr("result");
   const me=R.me,op=R.op,sm=vsSum(me),so=op?vsSum(op):0,win=op?Math.sign(sm-so):0,okT=me.filter(x=>x.ok),avg=okT.length?okT.reduce((s,x)=>s+x.t,0)/okT.length/10:0;
   const head=R.day?`今日の10問（${mdOf(R.day)}）`:"早押しクイズ",url=VS_URL+"#c="+vsEncode(R.qs,me,R.enc),verd=op?(win>0?"勝ち！":win<0?"負け…":"引き分け"):"";
-  // ポストの文。画像を付けるときは短く、文だけのときは○×の並びも入れる
+  // ポストの文
   const l1=R.day?`📅 早押しクイズ・今日の10問（${mdOf(R.day)}）`:"⚔️ 早押しクイズの挑戦状",l2=`${sm}点`+(op?`（${R.who||R.name}${win>0?"に勝利🏆":win<0?"に敗北…":"と引き分け🤝"}）`:"");
-  const S={url,ev:"vs-share",copy:true,label:"𝕏 挑戦状をポストする",post:row=>`${l1}\n${l2}${row?"\n"+me.map(x=>x.ok?"🟢":"🔴").join(""):""}\nこの記録、超えられる？\n\n同じ${me.length}問で対戦👇 #コンパスCTドリル`,
-    card:{kind:"vs",mode:R.day?`今日の10問 ${mdOf(R.day)}`:"早押しクイズ",title:verd||"今日の記録",tcol:op?(win>0?"#46d496":win<0?"#ff7a68":"#f0b144"):"#ffffff",sub:op?`vs ${R.name}　${so}点`:`${me.length*100}点満点`,big:String(sm),unit:"点",
-      stat:`正解 ${okT.length} / ${me.length}`+(okT.length?`　平均 ${avg.toFixed(1)}秒`:""),cells:me.map(a=>({ok:a.ok,t:a.ok?String(a.pt):a.k<0?"時間切れ":"0"})),cta:`同じ${me.length}問で早押し勝負！`,cta2:"リンクから挑戦できます"}};
+  const S={url,copy:true,label:"𝕏 挑戦状をポストする",post:`${l1}\n${l2}\n${me.map(x=>x.ok?"🟢":"🔴").join("")}\nこの記録、超えられる？\n\n同じ${me.length}問で対戦👇 #コンパスCTドリル`};
   const cell=x=>`<i class="${x.ok?"o":"x"}">${x.ok?x.pt:x.k<0?"－":"×"}</i>`;
   const ch=R.quiet?"":cheerCard(),ask=R.quiet?"":fbAskHtml(!!ch);
   const row=(q,i)=>{const c=q.t==="long"?q.opts[q.ans]:q.c,x=me[i],o2=q.t==="long"?q.opts[1-q.ans]:null;
@@ -1567,8 +1494,8 @@ function vsResView(R){setScr("result");
     <p class="note">ポストやリンクを開いた人は、同じ${me.length}問で、あなたの記録（選んだ答えと速さ）と対戦できます。名前は入りません。</p>
     <div class="two"><button class="primary" id="again" type="button">${R.againT||"もう一度"}</button><button class="sub" data-go="home" type="button">ホームへ</button></div>${ask}
     <h3>問題と答え</h3><div class="rows">${R.qs.map(row).join("")}</div></div>`;
-  view.querySelectorAll("a.share").forEach(a=>{a.dataset.ev="vs-share";a.dataset.evt="挑戦状をポスト（文だけ）"});
-  shareBind(S);$("#again").onclick=()=>R.again();
+  view.querySelectorAll("a.share").forEach(a=>{a.dataset.ev="vs-share";a.dataset.evt="挑戦状をポスト"});
+  $("#again").onclick=()=>R.again();
   $("#vsCopy").onclick=async e=>{const b=e.currentTarget,t=`⚔️ 早押しクイズの挑戦状（${sm}点）この記録、超えられる？\n${url}`;let ok=false;
     try{await navigator.clipboard.writeText(t);ok=true}catch(err){try{const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();ok=document.execCommand("copy");x.remove()}catch(e2){}}
     track("vs-copy","挑戦状のリンクをコピー");
@@ -1772,15 +1699,14 @@ function result(){
   recHist({m:"quiz",pct:r.pct,n:L.length,o:r.ok.length,c:(game.cond||"").slice(0,40)});
   const wrong=L.filter(x=>!x.ok), slow=r.ok.slice().sort((a,b)=>b.ms-a.ms).slice(0,3);
   const ch=cheerCard(),ask=fbAskHtml(!!ch);
-  const QA="カードのCT、覚えてる？",shC=game.cond||"",shQ=game.seq,S={post:row=>shareText("⏱","秒数クイズ",shC,shQ,L.length,r.ok.length,r.pct,r.avg,QA,row),card:pracCard("quiz","秒数クイズ",shC,shQ,L,r,QA)};
+  const S={url:MODE_URL.quiz,post:shareText("⏱","秒数クイズ",game.cond||"",game.seq,L.length,r.ok.length,r.pct,r.avg,"カードのCT、覚えてる？")};
   view.innerHTML=`<div class="screen m-quiz"><h2>結果</h2>${game.cond?`<p class="note">${esc(game.cond)}</p>`:""}${badge?`<span class="badge">${badge}</span>`:""}
     ${resHead(r,L.length,game.skip)}${game.skip?`<p class="note">スキップは正解率に入りません。スキップがある回はベストに記録しません。</p>`:""}${lvUp?`<p class="note">今回のカードのうち、${lvUp}枚は「覚えた」カードです。</p>`:""}${ch}
     ${wrong.length?`<button class="primary" id="retry" type="button">間違えた${wrong.length}枚をもう一度</button>`:""}
     <div class="two"><button class="${wrong.length?"sub":"primary"}" id="again" type="button">${game.isWeak?"同じカードで":"もう一度"}</button><button class="sub" data-go="home" type="button">ホームへ</button></div>
-    <h3>結果をポストする</h3>${shareHtml(S)}${ask}
+    ${shareHtml(S)}${ask}
     ${wrong.length?`<h3>間違えたカード</h3><div class="rows">${wrong.map(x=>rowHtml(x.card,x.ansCt!=null?`あなたの答え ${x.ansCt}秒`:"",true)).join("")}</div>`:""}
     ${slow.length?`<h3>時間がかかったカード</h3><div class="rows">${slow.map(x=>rowHtml(x.card,fmt(x.ms)+"秒")).join("")}</div>`:""}</div>`;
-  shareBind(S);
   const g=game;
   if(wrong.length)$("#retry").onclick=()=>start(wrong.map(x=>x.card),true,g);
   $("#again").onclick=()=>g.isWeak?start(g.qs,true,g):start(poolFor(),false);
@@ -2016,7 +1942,9 @@ function applyRemote(d){
   let skip=true;ref.onSnapshot(sn=>{if(skip){skip=false;return}if(sn.exists&&!syncTimer)applyRemote(sn.data())},()=>{});
 }catch(e){}})();
 
-vsReadHash();home();if(vsInbox)vsInboxSheet();
+vsReadHash();home();
+// ポストのリンク（モードごとの絵）から来た人：そのモードの「はじめる前の画面」を開く。挑戦状のリンクなら、挑戦状を開く
+if(vsInbox)vsInboxSheet();else{const m=/[#&]m=(quiz|flash|up|end)(?:&|$)/.exec(location.hash||"");if(m){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}setup(m[1]);track("mode-link-"+m[1],"ポストのリンクから来た")}}
 </script>
 
 </body></html>
