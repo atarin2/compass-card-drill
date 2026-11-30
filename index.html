@@ -399,6 +399,14 @@ a.primary,a.sub{display:flex;align-items:center;justify-content:center;text-deco
 .rtmy{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px}
 .rtl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.rtl li{display:grid;grid-template-columns:2em minmax(0,1fr) auto 3.2em 4.8em;gap:8px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}.rtl li>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rtl li>b.num{text-align:right}.rtl small{color:var(--muted);font-size:12px;text-align:right}.rtl li.none{display:block;color:var(--muted)}
 .rtvs{font-weight:700;margin:0}
+.rth{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--m,#7c4ddb) 55%,var(--line));background:color-mix(in srgb,var(--m,#7c4ddb) 9%,var(--surface));cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%}
+.rth.new{flex-direction:row;align-items:center;gap:12px}.rthi{font-size:28px}.rthm{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.rthm b{font-size:16px}.rthm small{color:var(--muted);font-size:12.5px;line-height:1.5}.rthgo{font-size:24px;color:var(--muted)}
+.rtht{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.rtht .rtt{font-weight:900;font-size:15px}.rtht>b{font-size:28px;line-height:1}.rtht small{margin-left:auto;color:var(--muted);font-size:12px;font-weight:700}
+.rthb{display:flex;align-items:center;gap:10px}.rthb small{flex:1;min-width:0;color:var(--muted);font-size:12.5px;line-height:1.45}.rthb small b{color:var(--ink);font-size:14px}.rthb .primary{min-height:40px;padding:6px 16px;font-size:15px;flex:none}
+.rtbar{height:10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}.rtbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7c4ddb,#c46bff)}
+.rtbar.anim i{transition:width 1.1s cubic-bezier(.3,.7,.2,1)}.rtbw{width:100%;display:flex;flex-direction:column;gap:4px}.rtbw small{color:var(--muted);font-size:12.5px}.rtbw small b{color:var(--ink)}
+.rtweak{display:flex;flex-direction:column;align-items:center;gap:2px}.rtweak small{font-size:12px;color:var(--muted);font-weight:500}.rtperfect{text-align:center;font-weight:700}
+@media (prefers-reduced-motion:reduce){.rtbar.anim i{transition:none}}
 .rtfind{gap:6px;padding:22px 14px}.rtfind>b{font-size:64px;line-height:1.1}.rtfound{font-weight:900;font-size:17px;color:var(--ok);margin:0}
 .rmc{align-items:center;text-align:center}.rmcode{font-size:60px;font-weight:700;letter-spacing:.14em;margin-right:-.14em;line-height:1.1}
 .rml{display:flex;flex-direction:column;gap:6px;align-self:stretch}
@@ -674,7 +682,7 @@ const CARDS = [
 // ご意見（フィードバック）から直した項目は、文の先頭に 💬 を付ける。更新履歴で「ご意見から」の印が付き、設定の「ご意見から直した件数」にも数えられる
 const FB_MARK="💬";
 const UPDATES=[
-["2026/11/30",["レート戦：同じ時間にさがしている人がいれば、本物の人と同時に早押し対戦（10秒で見つからなければ、ゴーストと対戦）","レート戦の結果をポストすると、段位ごとの絵が出るように","早押しの絵あて：モザイクのあいだは白黒に（色だけで分からないように。全部見えると色がつきます）","早押しの効果あて：文字がゆっくり出るように（途中で分かったら押す駆け引きを楽しめます）","「レート戦」を追加：ほかの人の記録（ゴースト）と同じ10問で早押し勝負。勝つとレートが上がり、ブロンズ〜ダイヤの段位が変わります（相手が見つからないときはコンピューターと対戦）","レート戦のランキング（上位50人）を追加。毎月1日に新しいシーズンになり、レートは1500との差が半分になります","レート戦は、別の端末へ「引っ越し用の番号」で引きつげます（データの引っ越しにも入ります）","「友だちと対戦」を追加：4けたの「あいことば」の部屋に入った人どうしで、同じ10問を同じ時間に早押しします（2〜4人）","ホームの「友だちと対戦」から、部屋を作るか、あいことばで入れます。全員が答えるか時間が来ると、いっせいに答え合わせをして、最後に順位が出ます","対戦の途中で通信が切れても、自動で入り直して、続きから参加できます","対戦のあいだは、自分で入れた名前と、答え・答えるまでの時間が、対戦用のサーバー（Cloudflare）を通って同じ部屋の人に伝わります。プライバシーポリシーに書き足しました"]],
+["2026/11/30",["ホームの一番上に、レート戦のカード（段位・次の段位までのバー・シーズンの残り日数）を表示","レート戦の結果に、段位のバーと「まちがえたカードを秒数クイズで練習」ボタンを追加","レート戦：同じ時間にさがしている人がいれば、本物の人と同時に早押し対戦（10秒で見つからなければ、ゴーストと対戦）","レート戦の結果をポストすると、段位ごとの絵が出るように","早押しの絵あて：モザイクのあいだは白黒に（色だけで分からないように。全部見えると色がつきます）","早押しの効果あて：文字がゆっくり出るように（途中で分かったら押す駆け引きを楽しめます）","「レート戦」を追加：ほかの人の記録（ゴースト）と同じ10問で早押し勝負。勝つとレートが上がり、ブロンズ〜ダイヤの段位が変わります（相手が見つからないときはコンピューターと対戦）","レート戦のランキング（上位50人）を追加。毎月1日に新しいシーズンになり、レートは1500との差が半分になります","レート戦は、別の端末へ「引っ越し用の番号」で引きつげます（データの引っ越しにも入ります）","「友だちと対戦」を追加：4けたの「あいことば」の部屋に入った人どうしで、同じ10問を同じ時間に早押しします（2〜4人）","ホームの「友だちと対戦」から、部屋を作るか、あいことばで入れます。全員が答えるか時間が来ると、いっせいに答え合わせをして、最後に順位が出ます","対戦の途中で通信が切れても、自動で入り直して、続きから参加できます","対戦のあいだは、自分で入れた名前と、答え・答えるまでの時間が、対戦用のサーバー（Cloudflare）を通って同じ部屋の人に伝わります。プライバシーポリシーに書き足しました"]],
 ["2026/11/29",["「早押しクイズ」を追加：10問を4択（または2択）で答えます。正解で50点、早く答えるほど最大50点が足されます（1問10秒）","問題は5種類：だんだん見えてくる絵からカードを当てる／1文字ずつ出る効果からカードを当てる／カードのCTを当てる／CT○秒のカードをさがす／CTが長いほうを選ぶ","「コンピューターと対戦」：相手の強さを4段階から選んで、早押しで勝負できます","「挑戦状」：結果の画面からXにポストしたりリンクを送ったりすると、開いた人が同じ10問で、あなたの記録と対戦できます（名前は入りません）。ポストに付けられる結果の画像も作れます","「今日の10問」：毎日0時に変わる、みんな同じ問題です。記録に残るのは1日1回、最初の挑戦だけ","Xへのポストを新しく：文を短くしました。ポストのリンクの所に、モードごとの大きな絵が出ます。絵を押すと、このアプリのそのモードが開きます","成績に早押しクイズの記録を追加。プライバシーポリシーに挑戦状の説明を追加"]],
 ["2026/11/26",["「ご意見・不具合の報告」を追加：設定・ホームの下・カードのくわしい画面から、使いにくい点やCT・データの間違いをその場で送れます","入力は「使いやすさ・種類・ひとこと」だけ。状況（アプリの版・画面と練習モード・端末とブラウザの種類・ホーム画面から開いたか）は自動で付き、送る前に毎回表示します。名前・メールアドレス・成績は送りません","結果の画面で、ときどき使いやすさをお聞きします（閉じれば、しばらく出ません）","ご意見から直した項目には、この更新履歴で「ご意見から」の印を付けてお知らせします","お問い合わせとプライバシーポリシーを更新","カード一覧の検索欄の案内文が、途中で切れていたのを修正"]],
 ["2026/11/25",["画面を大きく作り直し：下のタブ（練習・カード・成績・設定）で切り替え","モードを選ぶと、そのモードの設定だけが出るように（範囲と問題数もモードごとに）","練習中のカード絵を大きくし、どの大きさの画面でもスクロールなしで収まるように","秒数クイズに「4択」「カードの種類で絞る」「苦手を多めに」を追加","「成績」を追加：カードの覚えた度、苦手なカード、連続日数、最近の結果","カード一覧：画像で並べる表示、秒数や状態での絞り込み、CTごとの見出し。検索は空白・大文字小文字・ひらがなカタカナの違いを気にせず探せます","カードを押すと、効果・キャラのCT短縮・短縮名などをまとめて見られるように","設定に「データの引っ越し」を追加（別の端末やホーム画面のアイコンへ移せます）","「続きから」を秒数クイズとカード名で別々に保存","カード名の「あとで」が、一周すると必ず消えていたのを修正","BGMは練習を始めたときだけ流し、🔊はどの画面にも表示","🎤で「ゼロ秒」も読み取れるように","結果の画面でも短縮名を表示"]],
@@ -782,6 +790,7 @@ function home(){
     ${updNew()?`<button type="button" class="newupd" id="newUpd"><span class="nb">NEW</span><span>新しくなりました（${UPDATES[0][0]}）</span><span class="go">見る ›</span></button>`:""}
     ${vsInboxHtml()}
     ${rs.map(([k,r])=>`<div class="resume ${r.k==="flash"?"m-learn":"m-quiz"}"><button type="button" class="rgo" data-res="${k}">▶ 続きから<small>${r.k==="flash"?`カード名　${r.i+1} / ${r.qs.length}枚目`:`秒数クイズ${r.h?"（"+esc((HEROES.find(h=>h.id===r.h)||{}).name||"")+"）":""}　${r.i+1} / ${r.qs.length}問目`}</small></button><button type="button" class="rdel" data-del="${k}">破棄</button></div>`).join("")}
+    ${rtHomeHtml()}
     <div class="tiles">${Object.entries(MODES).map(([k,m])=>`<button type="button" class="tile ${m.cls}" data-mode="${k}"><span class="ti" aria-hidden="true">${m.ic}</span><b>${m.t}</b><small>${m.d}</small></button>`).join("")}</div>
     <button type="button" class="weakb" id="weak" ${weak.length?"":"disabled"}><span>間違えた・あとでを復習<small>${weak.length?"秒数クイズで間違えたカードだけ":"間違えたカードはありません"}</small></span><b class="cnt">${weak.length}枚</b></button>
     ${vsHomeHtml()}
@@ -792,6 +801,7 @@ function home(){
     <p class="note">非公式ツールです。CTはメダル補正なし。<br>データ：<a href="https://yagitools.cloudfree.jp/compas-deck/" target="_blank" rel="noopener">やぎシミュ</a>（2026/9/28 更新分）<br>使用率：<a href="https://compass-tournament.vercel.app/?view=usage" target="_blank" rel="noopener">#コンパス大会データ管理室</a>（2024/12〜2026/10）</p>`;
   $("#cheer").onclick=e=>copyCheer(e.currentTarget,"copy-cheer-code","応援コードをコピー");
   $("#fbHome").onclick=()=>openFb({src:"home"});
+  const rh=$("#rtHome");if(rh){rh.onclick=e=>{if(e.target.closest("#rtHomeGo")){track("rt-home-go","ホームのカードからレート戦");rtFind();return}rtSheet()};rh.onkeydown=e=>{if(e.target===rh&&(e.key==="Enter"||e.key===" ")){e.preventDefault();rtSheet()}}}
   view.querySelectorAll("[data-vs]").forEach(b=>b.onclick=()=>({daily:vsDailySheet,room:()=>rmSheet(),rate:rtSheet}[b.dataset.vs]||vsCpuSheet)());const vi=$("#vsIn");if(vi)vi.onclick=vsInboxSheet;
   view.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>setup(b.dataset.mode));
   view.querySelectorAll("[data-res]").forEach(b=>b.onclick=()=>resume(b.dataset.res));
@@ -1521,7 +1531,7 @@ function vsResView(R){setScr("result");
     <section class="panel vres ${win>0?"win":win<0?"lose":""}"><div class="vverd">${verd||"おつかれさま！"}</div>
       <div class="vsc"><div><small>あなた</small><b class="num">${sm}</b></div>${op?`<i>−</i><div><small>${esc(R.name)}</small><b class="num">${so}</b></div>`:""}</div>
       <div class="vtb"><span></span>${me.map((_,i)=>`<em>${i+1}</em>`).join("")}<span>あなた</span>${me.map(cell).join("")}${op?`<span>相手</span>${op.map(cell).join("")}`:""}</div>
-      <p class="note">正解 ${okT.length} / ${me.length}問${okT.length?`・正解の平均 ${avg.toFixed(1)}秒`:""}${op?"":`・${me.length*100}点満点`}</p></section>${rtResHtml(R.rate)}
+      <p class="note">正解 ${okT.length} / ${me.length}問${okT.length?`・正解の平均 ${avg.toFixed(1)}秒`:""}${op?"":`・${me.length*100}点満点`}</p></section>${rtResHtml(R.rate)}${R.rate?rtWeakHtml(R.qs,me):""}
     ${R.note?`<p class="note">${esc(R.note)}</p>`:""}${ch}
     <h3>挑戦状を送る</h3>${shareHtml(S)}
     <p class="note">ポストやリンクを開いた人は、同じ${me.length}問で、あなたの記録（選んだ答えと速さ）と対戦できます。名前は入りません。</p>
@@ -1529,6 +1539,10 @@ function vsResView(R){setScr("result");
     <h3>問題と答え</h3><div class="rows">${R.qs.map(row).join("")}</div></div>`;
   view.querySelectorAll("a.share").forEach(a=>{a.dataset.ev="vs-share";a.dataset.evt="挑戦状をポスト"});
   $("#again").onclick=()=>R.again();const rtr=$("#rtTopR");if(rtr)rtr.onclick=rtTopSheet;
+  // 段位のバー：前のレートから今のレートへ、少しずつ動かす
+  const bar=view.querySelector(".rtbar.anim i[data-to]");if(bar)setTimeout(()=>{bar.style.width=bar.dataset.to+"%"},350);
+  // まちがえた問題のカードを、そのまま秒数クイズで練習する
+  const rw=$("#rtWeak");if(rw)rw.onclick=()=>{track("rt-weak","レート戦でまちがえたカードを練習");start(rtMissed(R.qs,me),true,{hero:null,precise:0,choice:!!settings.choice})};
   $("#vsCopy").onclick=async e=>{const b=e.currentTarget,t=`⚔️ 早押しクイズの挑戦状（${sm}点）この記録、超えられる？\n${url}`;let ok=false;
     try{await navigator.clipboard.writeText(t);ok=true}catch(err){try{const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();ok=document.execCommand("copy");x.remove()}catch(e2){}}
     track("vs-copy","挑戦状のリンクをコピー");
@@ -1833,9 +1847,15 @@ function rtEnd(g){clearTimeout(g.auto);clearInterval(g.timer);setScr("result");
 function rtResHtml(rt){if(!rt)return"";
   if(rt.void)return `<p class="note danger">${rt.net?"通信のエラーで、レートを計算できませんでした（レートは変わりません）。":"この対戦は記録されませんでした（答えた時間の記録がおかしかったため）。"}</p>`;
   const t0=rtTierOf(rt.before),t1=rt.me.tier,up=RT_TIERS.findIndex(x=>x[1]===t1)<RT_TIERS.findIndex(x=>x[1]===t0),down=!up&&t0!==t1;
+  const P0=rtProg(rt.before),P1=rtProg(rt.after),from=up?0:down?100:P0.pct;
   return `<section class="panel vres rtme"><span class="label">レート</span><div class="rtr"><span class="rtt">${rtTier(t1)}</span><b class="num">${rt.after}</b><span class="rtd num ${rt.d>=0?"up":"down"}">${rt.d>=0?"+":""}${rt.d}</span></div>
+    <div class="rtbw">${rtBar(from,"anim").replace('style="width:'+from+'%"',`style="width:${from}%" data-to="${P1.pct}"`)}<small>${P1.next?`${esc(rtTier(P1.next))}まで あと<b class="num">${P1.left}</b>`:"最高の段位です！"}</small></div>
     ${up?`<span class="badge">${esc(rtTier(t1))}に昇格！</span>`:down?`<p class="note">${esc(t1)}に下がりました</p>`:""}<p class="note">${rt.before} → ${rt.after}${rt.me.rank?`・今シーズン ${rt.me.rank}位`:""}</p>
     ${rt.fast?`<p class="note">0.4秒より速い答えが${rt.fast}問あったため、不正解あつかいにしました。</p>`:""}<button type="button" class="lnk" id="rtTopR">🏆 ランキングを見る</button></section>`}
+// まちがえた問題のカード（くらべの問題は、2枚とも）。練習から外しているカードは入れない
+function rtMissed(qs,me){const set=new Set();qs.forEach((q,i)=>{if(me[i]&&!me[i].ok)(q.t==="long"?q.opts:[q.c]).forEach(c=>{if(c&&!EXCL.has(c.name)&&!DEL.has(c.name))set.add(c)})});return[...set]}
+function rtWeakHtml(qs,me){const n=rtMissed(qs,me).length;
+  return n?`<button type="button" class="sub rtweak" id="rtWeak">📝 まちがえた${n}枚を秒数クイズで練習<small>CTを覚えると、次のレート戦で強くなります</small></button>`:`<p class="note rtperfect">全問正解！ この調子で次の段位へ</p>`}
 // ランキング（上位50人）。サーバーは30秒ごとに作り直す
 function rtTopSheet(){let st={load:true};
   const redraw=sheet("m-vs",()=>{const d=rtData(),me=d&&d.me;
@@ -1847,6 +1867,18 @@ function rtTopSheet(){let st={load:true};
       foot:`<button type="button" class="sub" id="rtBack">もどる</button>`}},
   el=>{const b=el.querySelector("#rtBack");if(b)b.onclick=rtSheet});
   rtApi("top").then(r=>{st=Object.assign({load:false},r)}).catch(e=>{st={load:false,err:rtMsg(e)}}).then(()=>{if($("#sheet"))redraw()})}
+// ---- レート戦を「やる気」に：ホームのカードと、段位のバー ----
+// 段位の中での進み具合：from＝今の段位の下の線、to＝次の段位の線（ブロンズは1200から、ダイヤは上がない）
+function rtProg(r){const i=RT_TIERS.findIndex(x=>r>=x[0]),lo=i===RT_TIERS.length-1?1200:RT_TIERS[i][0];
+  if(i===0)return{pct:100,next:"",left:0};const hi=RT_TIERS[i-1][0];return{pct:Math.max(0,Math.min(100,(r-lo)/(hi-lo)*100)),next:RT_TIERS[i-1][1],left:hi-r}}
+// シーズン（月）の残り日数。今日もふくめる（日本時間）
+const rtDaysLeft=()=>{const d=new Date(Date.now()+9*3600e3),last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();return last-d.getUTCDate()+1};
+const rtBar=(pct,cls)=>`<div class="rtbar${cls?" "+cls:""}" role="img" aria-label="次の段位まで ${Math.round(pct)}%"><i style="width:${pct}%"></i></div>`;
+function rtHomeHtml(){if(!RM_SERVER)return"";const me=(rtData()||{}).me,mon=new Date(Date.now()+9*3600e3).getUTCMonth()+1;
+  if(!me)return `<button type="button" class="rth new" id="rtHome"><span class="rthi" aria-hidden="true">🏅</span><span class="rthm"><b>レート戦デビュー</b><small>まず1戦してみよう。勝つと段位が上がります（${mon}月シーズン あと${rtDaysLeft()}日）</small></span><span class="rthgo" aria-hidden="true">›</span></button>`;
+  const P=rtProg(me.r),n=me.w+me.l+me.d;
+  return `<div class="rth" id="rtHome" role="button" tabindex="0" aria-label="レート戦を開く"><div class="rtht"><span class="rtt">${rtTier(me.tier)}</span><b class="num">${+me.r}</b><small>${mon}月シーズン あと${rtDaysLeft()}日</small></div>
+    ${rtBar(P.pct)}<div class="rthb"><small>${P.next?`${esc(rtTier(P.next))}まで あと<b class="num">${P.left}</b>`:"最高の段位です！"}${n?`・今シーズン ${+me.rank}位・${+me.w}勝${+me.l}敗`:"・今シーズンはまだ0戦"}</small><button type="button" class="primary" id="rtHomeGo">対戦する</button></div></div>`}
 // ---- ホームと成績に出す部分 ----
 function vsHomeHtml(){const dl=vsData().daily||{},day=jstDay(),mine=dl[day],st=vsStreak(dl,day),rme=(rtData()||{}).me;
   return `<div class="vsh"><h3>⚡ 早押しクイズ<small>10問・早く正解するほど高得点</small></h3><div class="tiles m-vs">
