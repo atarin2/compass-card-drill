@@ -391,6 +391,25 @@ a.primary,a.sub{display:flex;align-items:center;justify-content:center;text-deco
 .vtb em{font-style:normal;font-family:var(--f-num);color:var(--muted)}
 .vtb i{font-style:normal;font-family:var(--f-num);font-weight:700;border-radius:6px;padding:3px 0;min-width:0}
 .vtb i.o{background:color-mix(in srgb,var(--ok) 18%,var(--surface));color:var(--ok)}.vtb i.x{background:color-mix(in srgb,var(--ng) 14%,var(--surface));color:var(--ng)}
+/* 友だちと対戦（あいことばの部屋） */
+.tile.vw{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:12px}.tile.vw .ti{margin:0}.tile.vw>span:last-child{display:flex;flex-direction:column;gap:2px}
+.rmc{align-items:center;text-align:center}.rmcode{font-size:60px;font-weight:700;letter-spacing:.14em;margin-right:-.14em;line-height:1.1}
+.rml{display:flex;flex-direction:column;gap:6px;align-self:stretch}
+.rmp{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:15px;text-align:left}
+.rmp b{min-width:0;overflow-wrap:anywhere}.rmp.me{border-color:var(--m);box-shadow:0 0 0 1px var(--m) inset}
+.rmp .rk{font-size:20px;font-weight:700;min-width:1.2em;text-align:center;color:var(--m)}.rmp .sc{margin-left:auto;font-size:21px;font-weight:700;white-space:nowrap}.rmp .sc small{font-family:var(--f-body);font-size:12px;color:var(--muted);margin-left:1px}
+.rmwait{text-align:center;padding:10px 0;font-weight:700}
+.vverd small{display:block;font-family:var(--f-body);font-size:13px;font-weight:700;color:var(--muted)}
+.vrb{flex:none;display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:6px}
+.vrb .rp{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 8px;line-height:1.2}
+.vrb .rp.me{border-color:var(--m);box-shadow:0 0 0 1px var(--m) inset}.vrb .rp.off{opacity:.45}
+.vrb small{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vrb .st{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}.vrb .st.ok{color:var(--ok)}.vrb .st.ng{color:var(--ng)}.vrb .st.said{color:var(--m)}
+.vrb b{grid-column:1/-1;font-size:22px;font-weight:700;line-height:1.1}
+.vch.lock button:not(.mine){opacity:.55}.vch .mine{border-color:var(--m);box-shadow:0 0 0 3px var(--m) inset}
+.rmnext{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.vtb span{max-width:4.6em;overflow:hidden;text-overflow:ellipsis}
+@media (max-height:600px){.vrb b{font-size:19px}.vrb .rp{padding:3px 7px}}
 @media (max-width:350px){.vtb{font-size:10px;gap:2px}.vsb{padding:5px 9px}.vch .vn{font-size:12px}}
 @media (max-height:600px){.vsb{padding:3px 10px}.vsb b{font-size:21px}.vsb .sd>div{min-height:24px}.vmsg{min-height:36px}.vmsg .va{font-size:14.5px}.vmsg .sub{min-height:36px;padding:4px 12px}.vch .vn{font-size:12px;line-height:1.25}.vch-nu button{font-size:26px}.vcount{font-size:76px}.vq{padding:6px 10px}}
 @media (max-height:500px){.vch{gap:6px}.vch-nm button,.vch-nu button{height:46px}.vch-kd button{--h:48px}.vch .vn{-webkit-line-clamp:2}.vsb .sd>small{font-size:10.5px}.vmsg{min-height:32px}.vmsg .sub{min-height:32px}.vq.vtx p{font-size:14px;line-height:1.35}.vcount{font-size:56px}.vintro{gap:8px}}
@@ -648,6 +667,7 @@ const CARDS = [
 // ご意見（フィードバック）から直した項目は、文の先頭に 💬 を付ける。更新履歴で「ご意見から」の印が付き、設定の「ご意見から直した件数」にも数えられる
 const FB_MARK="💬";
 const UPDATES=[
+["2026/11/30",["「友だちと対戦」を追加：4けたの「あいことば」の部屋に入った人どうしで、同じ10問を同じ時間に早押しします（2〜4人）","ホームの「友だちと対戦」から、部屋を作るか、あいことばで入れます。全員が答えるか時間が来ると、いっせいに答え合わせをして、最後に順位が出ます","対戦の途中で通信が切れても、自動で入り直して、続きから参加できます","対戦のあいだは、自分で入れた名前と、答え・答えるまでの時間が、対戦用のサーバー（Cloudflare）を通って同じ部屋の人に伝わります。プライバシーポリシーに書き足しました"]],
 ["2026/11/29",["「早押しクイズ」を追加：10問を4択（または2択）で答えます。正解で50点、早く答えるほど最大50点が足されます（1問10秒）","問題は5種類：だんだん見えてくる絵からカードを当てる／1文字ずつ出る効果からカードを当てる／カードのCTを当てる／CT○秒のカードをさがす／CTが長いほうを選ぶ","「コンピューターと対戦」：相手の強さを4段階から選んで、早押しで勝負できます","「挑戦状」：結果の画面からXにポストしたりリンクを送ったりすると、開いた人が同じ10問で、あなたの記録と対戦できます（名前は入りません）。ポストに付けられる結果の画像も作れます","「今日の10問」：毎日0時に変わる、みんな同じ問題です。記録に残るのは1日1回、最初の挑戦だけ","Xへのポストを新しく：文を短くしました。ポストのリンクの所に、モードごとの大きな絵が出ます。絵を押すと、このアプリのそのモードが開きます","成績に早押しクイズの記録を追加。プライバシーポリシーに挑戦状の説明を追加"]],
 ["2026/11/26",["「ご意見・不具合の報告」を追加：設定・ホームの下・カードのくわしい画面から、使いにくい点やCT・データの間違いをその場で送れます","入力は「使いやすさ・種類・ひとこと」だけ。状況（アプリの版・画面と練習モード・端末とブラウザの種類・ホーム画面から開いたか）は自動で付き、送る前に毎回表示します。名前・メールアドレス・成績は送りません","結果の画面で、ときどき使いやすさをお聞きします（閉じれば、しばらく出ません）","ご意見から直した項目には、この更新履歴で「ご意見から」の印を付けてお知らせします","お問い合わせとプライバシーポリシーを更新","カード一覧の検索欄の案内文が、途中で切れていたのを修正"]],
 ["2026/11/25",["画面を大きく作り直し：下のタブ（練習・カード・成績・設定）で切り替え","モードを選ぶと、そのモードの設定だけが出るように（範囲と問題数もモードごとに）","練習中のカード絵を大きくし、どの大きさの画面でもスクロールなしで収まるように","秒数クイズに「4択」「カードの種類で絞る」「苦手を多めに」を追加","「成績」を追加：カードの覚えた度、苦手なカード、連続日数、最近の結果","カード一覧：画像で並べる表示、秒数や状態での絞り込み、CTごとの見出し。検索は空白・大文字小文字・ひらがなカタカナの違いを気にせず探せます","カードを押すと、効果・キャラのCT短縮・短縮名などをまとめて見られるように","設定に「データの引っ越し」を追加（別の端末やホーム画面のアイコンへ移せます）","「続きから」を秒数クイズとカード名で別々に保存","カード名の「あとで」が、一周すると必ず消えていたのを修正","BGMは練習を始めたときだけ流し、🔊はどの画面にも表示","🎤で「ゼロ秒」も読み取れるように","結果の画面でも短縮名を表示"]],
@@ -707,7 +727,7 @@ function setScr(s){const ch=scr!==s;scr=s;document.body.dataset.scr=s;closeSheet
   document.querySelectorAll("#tabs [data-tab]").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===s?"page":"false"));
   if(ch)scrollTo(0,0)}
 // 練習を終える（タイマー・マイク・出題の状態を片付ける）
-function leavePlay(){stopTimer();if(game)clearTimeout(game.auto);if(tgame){clearTimeout(tgame.auto);stopMic()}if(vs){clearInterval(vs.timer);clearTimeout(vs.auto)}vs=null;game=null;tgame=null;flash=null;listDraw=null}
+function leavePlay(){stopTimer();if(game)clearTimeout(game.auto);if(tgame){clearTimeout(tgame.auto);stopMic()}rmLeave();if(vs){clearInterval(vs.timer);clearTimeout(vs.auto)}vs=null;game=null;tgame=null;flash=null;listDraw=null}
 const GO={home:()=>home(),list:()=>list(),stats:()=>stats(),prefs:()=>prefs()};
 $("#tabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(b)GO[b.dataset.tab]()};
 view.addEventListener("click",e=>{const q=e.target.closest("[data-quit]");if(q){home();return}const g=e.target.closest("[data-go]");if(g)GO[g.dataset.go]()});
@@ -765,7 +785,7 @@ function home(){
     <p class="note">非公式ツールです。CTはメダル補正なし。<br>データ：<a href="https://yagitools.cloudfree.jp/compas-deck/" target="_blank" rel="noopener">やぎシミュ</a>（2026/9/28 更新分）<br>使用率：<a href="https://compass-tournament.vercel.app/?view=usage" target="_blank" rel="noopener">#コンパス大会データ管理室</a>（2024/12〜2026/10）</p>`;
   $("#cheer").onclick=e=>copyCheer(e.currentTarget,"copy-cheer-code","応援コードをコピー");
   $("#fbHome").onclick=()=>openFb({src:"home"});
-  view.querySelectorAll("[data-vs]").forEach(b=>b.onclick=()=>b.dataset.vs==="daily"?vsDailySheet():vsCpuSheet());const vi=$("#vsIn");if(vi)vi.onclick=vsInboxSheet;
+  view.querySelectorAll("[data-vs]").forEach(b=>b.onclick=()=>({daily:vsDailySheet,room:()=>rmSheet()}[b.dataset.vs]||vsCpuSheet)());const vi=$("#vsIn");if(vi)vi.onclick=vsInboxSheet;
   view.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>setup(b.dataset.mode));
   view.querySelectorAll("[data-res]").forEach(b=>b.onclick=()=>resume(b.dataset.res));
   view.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{store.set(b.dataset.del,null);home()});
@@ -866,6 +886,7 @@ function prefs(){
         <p>「データの引っ越し」の文字は端末の中で作られ、自分で貼り付けたところ以外には送られません。</p>
         <p>「ご意見・不具合の報告」は、自分で「送る」を押したときだけ送られます。送られるのは、<b>書いた内容</b>（使いやすさ・種類・ひとこと）と、状況を知るための<b>自動情報</b>（アプリの版、開いていた画面と練習モード、端末とブラウザの種類、画面の大きさ、ホーム画面のアイコンから開いたかどうか。カードの報告では、そのカードの名前とCTなどのデータ）です。<b>名前・メールアドレス・成績・短縮名は送りません</b>（ひとことに自分で書いた場合を除きます）。いっしょに送られる内容は、送る前に毎回表示します。送信にはGoogleフォームを使っていて、内容はGoogleのサービスを通って作った人に届きます（<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Googleのプライバシーポリシー</a>）。</p>
         <p>「早押しクイズ」の<b>挑戦状のリンク</b>には、出題された問題と、自分が選んだ答え・答えるまでの時間が入ります。<b>名前などの個人の情報は入りません。</b>リンクは端末の中で作られ、自分でポストしたり送ったりした相手にだけ伝わります。作った人のところには届きません。</p>
+        ${RM_SERVER?`<p>「友だちと対戦」では、自分で入れた<b>名前</b>と、<b>選んだ答え・答えるまでの時間・点数</b>が、対戦用のサーバー（Cloudflare）を通って、同じ部屋の人に伝わります。部屋の中身は、対戦が終わってしばらくすると消えます。メールアドレスなどは送りません。通信のために、端末のIPアドレスなどがCloudflareに伝わります（<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflareのプライバシーポリシー</a>）。</p>`:""}
         <p class="env-claude">このページはclaude.ai上で公開しているため、ページの配信についてはclaude.ai（Anthropic）のプライバシーポリシーも適用されます。</p><p class="env-web">このページはGitHub Pagesで公開しているため、ページの配信についてはGitHubのプライバシーポリシーも適用されます。</p></div></details>
     </section>`;
   keep.forEach(id=>{const x=id&&document.getElementById(id);if(x)x.open=true});
@@ -1211,7 +1232,7 @@ const FB_MAX=500; // ひとことの文字数の上限
 // この画面から直接送れるか。claude.aiの中などでは外へ送れないので、フォームを開くリンクに切り替える
 const FB_DIRECT=!IN_CLAUDE&&typeof fetch==="function";
 let lastMode=""; // 最後に練習したモード（自動情報に付ける。ページを開き直すと消える）
-const SCR_NAME={home:"練習（ホーム）",list:"カード",stats:"成績",prefs:"設定",play:"練習中",result:"結果"};
+const SCR_NAME={home:"練習（ホーム）",list:"カード",stats:"成績",prefs:"設定",play:"練習中",result:"結果",room:"友だちと対戦の部屋"};
 // 更新履歴の1行。先頭に FB_MARK がある項目には「ご意見から」の印を付ける
 const updItem=t=>t.startsWith(FB_MARK)?`<li><span class="fbtag">ご意見から</span>${esc(t.slice(FB_MARK.length).trim())}</li>`:`<li>${esc(t)}</li>`;
 const fbFixed=()=>UPDATES.reduce((n,u)=>n+u[1].filter(t=>t.startsWith(FB_MARK)).length,0);
@@ -1396,7 +1417,7 @@ function vsIntro(){const g=vs;setScr("play");let n=3;
   const ready=vsWait(g.qs[0],4000);
   const step=()=>{if(vs!==g)return;n--;if(n>0){const c=$("#vcnt");if(c)c.textContent=n;SND.tap();g.auto=setTimeout(step,650)}else ready.then(()=>{if(vs===g)vsAsk()})};
   SND.tap();g.auto=setTimeout(step,650)}
-const vsBoard=()=>{const g=vs;return `<div class="vsb"><div class="sd"><small>あなた</small><div><b class="num" id="vsMe">${g.sm}</b><span class="st" id="vsMeS"></span></div></div>${g.opm?`<i class="vv">VS</i><div class="sd op"><small>${esc(g.name)}</small><div><span class="st" id="vsOpS">考え中</span><b class="num" id="vsOp">${g.so}</b></div></div>`:`<i class="vv"></i><div class="sd op"><small>${esc(g.name)}</small><div><span class="st">満点 ${g.qs.length*100}</span></div></div>`}</div>`};
+const vsBoard=()=>{const g=vs;if(g.kind==="room")return rmBoard();return `<div class="vsb"><div class="sd"><small>あなた</small><div><b class="num" id="vsMe">${g.sm}</b><span class="st" id="vsMeS"></span></div></div>${g.opm?`<i class="vv">VS</i><div class="sd op"><small>${esc(g.name)}</small><div><span class="st" id="vsOpS">考え中</span><b class="num" id="vsOp">${g.so}</b></div></div>`:`<i class="vv"></i><div class="sd op"><small>${esc(g.name)}</small><div><span class="st">満点 ${g.qs.length*100}</span></div></div>`}</div>`};
 const vsName=c=>`<span class="vn">${esc(c.name)}</span>`;
 const vsPic=c=>IMG[c.name]?`<img src="${IMG[c.name]}" alt="">`:"";
 // 1問ぶんの画面を作る（画像の読み込みが終わるまで、問題と選択肢は隠しておく）
@@ -1436,6 +1457,7 @@ function vsMosaic(s){const g=vs,cv=$("#vcv"),im=g&&g.img;if(!cv||!im||!im.natura
 // 答える（k＝選んだ番号。-1 は時間切れ）。すぐに答え合わせをして、相手の結果も出す
 function vsPick(k){const g=vs;if(!g||g.done||!g.shown)return;const q=g.qs[g.i];if(!(k>=-1&&k<q.opts.length))return;
   g.done=true;clearInterval(g.timer);
+  if(g.kind==="room"){rmPicked(k,k<0?VS_T10:Math.min(VS_T10,Math.floor((performance.now()-g.t0)/100)));return}
   const t=k<0?VS_T10:Math.min(VS_T10,Math.floor((performance.now()-g.t0)/100)),ok=k===q.ans,me={k,t,ok,pt:vsPt(ok,t)};
   g.me.push(me);g.sm+=me.pt;const op=g.opm&&g.opm[g.i];if(op)g.so+=op.pt;
   recDay();if(ok)SND.ok();else SND.ng();
@@ -1545,13 +1567,161 @@ function vsInboxSheet(){const x=vsInbox;if(!x)return;
   el=>{el.querySelector("#go").onclick=play;el.querySelector("#vsDrop").onclick=drop;
     const cmp=el.querySelector("#vsCmp");if(cmp)cmp.onclick=()=>{vsClearHash();closeSheet();leavePlay();track("vs-compare","挑戦状を今日の記録とくらべる");
       vsResView({qs:x.qs,me:vsMark(x.qs,my.ans),op:opm,name,who:"挑戦状",enc:x.enc,cond:"挑戦状",day:today,note:"あなたの今日の記録とくらべました。",again:play,againT:"もう一度対戦",quiet:true})}})}
-window.addEventListener("hashchange",()=>{if(!vsReadHash()||scr==="play")return;home();vsInboxSheet()});
+window.addEventListener("hashchange",()=>{const got=vsReadHash();if(scr==="play")return;if(got){home();vsInboxSheet()}else rmHash()});
 
+// ---- 友だちと対戦（あいことばの部屋。同じ問題を、同じ時間に早押しする。2〜4人） ----
+// 部屋のサーバー（Cloudflare Workers）。空にすると、入口を出さない（サーバーを止めたいときは空にもどす）
+let RM_SERVER="https://ct-drill-room.atarin2.workers.dev";
+let rm=null; // 今いる部屋：{code:あいことば, pid:自分の合い言葉, name, ws:つながり, st:部屋のようす, g:対戦の記録}
+// 自分の合い言葉（入り直したときに同じ人だと分かるように、このタブの中で覚えておく）
+function rmPid(){let p="";try{p=sessionStorage.getItem("cdrill:rmPid")||""}catch(e){}
+  if(!/^[0-9a-z]{10}$/.test(p)){p=Array.from({length:10},()=>"0123456789abcdefghijklmnopqrstuvwxyz"[Math.random()*36|0]).join("");try{sessionStorage.setItem("cdrill:rmPid",p)}catch(e){}}return p}
+const rmSend=o=>{try{if(rm&&rm.ws&&rm.ws.readyState===1)rm.ws.send(JSON.stringify(o))}catch(e){}};
+// 部屋を出る（つながりを閉じる）。画面は変えない
+function rmLeave(){const r=rm;if(!r)return;rm=null;r.closed=true;clearInterval(r.ping);clearTimeout(r.retry);try{if(r.ws)r.ws.close(1000)}catch(e){}}
+// 部屋にいたまま、ほかの練習の後かたづけだけをする
+const rmClean=()=>{const keep=rm;rm=null;leavePlay();rm=keep};
+// うまくいかなかったとき：部屋を出て、わけを伝える
+function rmFail(msg){rmLeave();const e=$("#rmMsg");if(e){e.textContent=msg;e.classList.add("danger");const b=$("#rmNew"),c=$("#rmIn");if(b)b.disabled=false;if(c)c.disabled=false}else{home();toast(msg)}}
+const RM_ERR={full:"この部屋はいっぱいです（4人まで）",playing:"この部屋は対戦中です。終わってから入ってください",idle:"長いあいだ動きがなかったので、部屋を閉じました",bad:"部屋に入れませんでした"};
+// はじめの画面：名前を入れて、部屋を作るか、あいことばで入る
+function rmSheet(code){sheet("m-vs",()=>({title:"👥 友だちと対戦",body:`<p class="note">同じ「あいことば」の部屋に入った人どうしで、同じ問題を同じ時間に早押しします（2〜4人）。</p>`
+    +field("あなたの名前（8文字まで。同じ部屋の人に見えます）",`<input class="inp" id="rmName" maxlength="8" autocomplete="off" placeholder="プレイヤー" value="${esc(store.get("rmName",""))}">`)
+    +`<button type="button" class="primary" id="rmNew">部屋を作る</button>`
+    +field("あいことばで入る",`<div class="nickrow"><input class="inp" id="rmCode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4けたの数字" value="${esc(code||"")}"><button type="button" class="primary" id="rmIn">入る</button></div>`)
+    +`<p class="note" id="rmMsg" role="status"></p>`}),
+  el=>{const msg=t=>{const e=el.querySelector("#rmMsg");e.textContent=t;e.classList.remove("danger")},busy=v=>{el.querySelector("#rmNew").disabled=v;el.querySelector("#rmIn").disabled=v};
+    const name=()=>{const n=el.querySelector("#rmName").value.trim().slice(0,8);store.set("rmName",n);return n||"プレイヤー"};
+    el.querySelector("#rmNew").onclick=async()=>{const nm=name();busy(true);msg("部屋を作っています…");
+      try{const res=await fetch(RM_SERVER+"/new",{cache:"no-store"}),d=await res.json();if(!res.ok||!/^\d{4}$/.test(d.code))throw 0;if(!$("#rmMsg"))return;rmJoin(d.code,nm)}catch(e){if($("#rmMsg")){busy(false);rmFail("部屋を作れませんでした。電波のよい所で、もう一度ためしてください")}}};
+    const join=()=>{const c=el.querySelector("#rmCode").value.replace(/[０-９]/g,d=>String.fromCharCode(d.charCodeAt(0)-65248)).replace(/\D/g,"");if(c.length!==4){rmFail("あいことばは、4けたの数字です");return}busy(true);msg("部屋に入っています…");rmJoin(c,name())};
+    el.querySelector("#rmIn").onclick=join;el.querySelector("#rmCode").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();join()}}})}
+function rmJoin(code,name){rmLeave();rm={code,pid:rmPid(),name,ws:null,st:null,g:null,tries:0,closed:false};track("vs-room-join","友だちと対戦：部屋に入る");rmConnect()}
+function rmConnect(){const r=rm;if(!r)return;let ws;try{ws=new WebSocket(RM_SERVER.replace(/^http/,"ws")+"/ws/"+r.code)}catch(e){rmFail("部屋につながりませんでした");return}
+  r.ws=ws;
+  ws.onopen=()=>{if(rm!==r)return;ws.send(JSON.stringify({t:"hello",pid:r.pid,name:r.name}));clearInterval(r.ping);r.ping=setInterval(()=>{try{if(ws.readyState===1)ws.send("ping")}catch(e){}},20000)};
+  ws.onmessage=e=>{if(rm!==r||e.data==="pong")return;let m;try{m=JSON.parse(e.data)}catch(x){return}r.tries=0;rmOn(m)};
+  // 通信が切れたら、3回まで入り直す（対戦の途中でも、同じ人として戻れる）
+  ws.onclose=()=>{if(rm!==r||r.closed||r.ws!==ws)return;clearInterval(r.ping);
+    if(document.hidden&&r.st){r.wait=true;return} // 画面を閉じているあいだは入り直さない。もどってきたときに入り直す
+    if(r.st&&r.tries<3){r.tries++;toast("つなぎ直しています…");r.retry=setTimeout(()=>{if(rm===r)rmConnect()},700*r.tries)}else rmFail(r.st?"通信が切れたので、部屋を出ました":"部屋に入れませんでした。電波と、あいことばを確かめてください")};
+  ws.onerror=()=>{}}
+// サーバーから届いたものを、種類ごとにふり分ける
+function rmOn(m){const r=rm;if(!r||!m)return;
+  if(m.t==="err"){if(m.code==="badstart"){toast("対戦を始められませんでした。ページを読み込み直してください");return}rmFail(RM_ERR[m.code]||RM_ERR.bad);return}
+  if(m.t==="state"){const first=!r.st,was=r.st&&r.st.phase;r.st=m;
+    if(m.phase==="play"){if(vs&&vs.kind==="room")m.players.forEach(p=>{const e=view.querySelector(`.vrb [data-p="${p.id}"]`);if(e)e.classList.toggle("off",!p.on)});return}
+    if(first||scr==="room"){rmLobby();return}
+    if(m.phase==="lobby"&&was!=="lobby"){toast("ホストが部屋に戻しました");rmLobby();return}
+    const hb=$("#rmHost");if(hb)hb.innerHTML=rmHostHtml();return}
+  if(m.t==="start")return rmBegin(m);
+  if(!vs||vs.kind!=="room")return;
+  if(m.t==="q")return rmAsk(m);
+  if(m.t==="said"){if(m.i===vs.i)rmMark(m.id,"✔","said");return}
+  if(m.t==="rev")return rmReveal(m);
+  if(m.t==="end")return rmEnd(m)}
+// 待ち合わせの画面（対戦の前と、対戦のあと）
+function rmLobby(){const r=rm,S=r.st;rmClean();closeSheet();r.g=null;setScr("room");
+  const host=S.host===S.you,n=S.players.length;
+  view.innerHTML=`<div class="screen m-vs"><h2>友だちと対戦</h2>
+    <section class="panel rmc"><span class="label">あいことば</span><b class="num rmcode">${esc(r.code)}</b><button type="button" class="sub" id="rmCopy">あいことばとリンクをコピー</button>
+      <p class="note">友だちに、あいことばを伝えてください。ホームの「友だちと対戦」→「あいことばで入る」から入れます。</p></section>
+    <section class="panel"><span class="label">部屋にいる人（${n} / ${S.max}人）</span><div class="rml">${S.players.map(p=>`<div class="rmp${p.id===S.you?" me":""}"><b>${esc(p.name)}</b>${p.id===S.you?`<span class="pill">あなた</span>`:""}${p.id===S.host?`<span class="pill">ホスト</span>`:""}</div>`).join("")}</div></section>
+    ${host?field("範囲（大会の使用率順）",seg("vsRange",[{v:30,t:"上位30"},{v:60,t:"上位60"},{v:ALL,t:"全"+vsStd(ALL).length+"枚"}],settings.vsRange))+`<button type="button" class="primary" id="rmGo" ${n>=2?"":"disabled"}>${n>=2?"対戦スタート":"2人そろうと始められます"}</button>`:`<p class="note rmwait">ホストがスタートするのを待っています…</p>`}
+    <p class="note">${VS_RULE}全員が答えるか、時間が来ると、いっせいに答え合わせをします。</p>
+    <button type="button" class="sub" id="rmOut">部屋を出る</button></div>`;
+  bindSet(view,()=>{if(rm===r&&scr==="room")rmLobby()});
+  $("#rmOut").onclick=()=>home();
+  $("#rmCopy").onclick=async e=>{const b=e.currentTarget,t=`カード秒数ドリルで早押し対戦しよう！\nあいことば：${r.code}\n${VS_URL}#room=${r.code}`;let ok=false;
+    try{await navigator.clipboard.writeText(t);ok=true}catch(err){try{const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();ok=document.execCommand("copy");x.remove()}catch(e2){}}
+    b.textContent=ok?"コピーしました":"コピーできませんでした";track("vs-room-copy","友だちと対戦：あいことばをコピー")};
+  const go=$("#rmGo");if(go)go.onclick=()=>{const rr=settings.vsRange,seed=Math.random()*0x40000000|0,qs=vsGen(vsStd(rr),rng(seed));go.disabled=true;rmSend({t:"start",seed,r:rr,chk:vsChk(qs),key:qs.map(q=>q.ans)})}}
+// 対戦が始まる（途中で入り直したときも、ここから作り直す）。全員が同じ「種」から、同じ10問を作る
+function rmBegin(m){const r=rm,qs=vsGen(vsStd(m.r),rng(m.seed));
+  if(vsChk(qs)!==m.chk){rmFail("アプリの版がちがうため、対戦できません。ページを読み込み直してください");return}
+  rmClean();closeSheet();SND.startBgm();
+  vs={kind:"room",qs,i:-1,me:[],sm:0,so:0,timer:null,auto:null,opm:null,name:"",enc:{r:m.r,seed:m.seed},done:true,shown:false};
+  r.g={hist:m.hist||[]};lastMode="早押しクイズ（友だちと対戦）";track("vs-start-room","友だちと対戦を始める");
+  qs.forEach(q=>vsCards(q).forEach(vsImg));
+  if(m.resume){r.g.hist.forEach(res=>vs.me.push(rmMine(res)));vs.sm=vsSum(vs.me);vs.i=vs.me.length-1;setScr("play");
+    view.innerHTML=`<div class="screen m-vs">${vsTop()}${vsBoard()}<div class="vintro"><p>つなぎ直しました。</p><p class="note">次の問題から、また参加します。</p></div></div>`;return}
+  setScr("play");let n=3;const g=vs;
+  view.innerHTML=`<div class="screen m-vs">${vsTop()}<div class="vintro"><div class="vvs">${r.st.players.map(p=>`<b>${esc(p.name)}</b>`).join("<i>VS</i>")}</div>
+    <div class="vcount num" id="vcnt" aria-live="polite">3</div><p class="note">正解で50点＋早いほど最大50点<br>1問10秒・全${qs.length}問</p></div></div>`;
+  const step=()=>{if(vs!==g)return;n--;if(n>0){const c=$("#vcnt");if(c)c.textContent=n;SND.tap();g.auto=setTimeout(step,1100)}};SND.tap();g.auto=setTimeout(step,1100)}
+const rmMine=res=>{const x=(res||[]).find(a=>a.id===rm.pid);return x?{k:x.k,t:x.t,ok:x.ok,pt:x.pt}:{k:-1,t:VS_T10,ok:false,pt:0}};
+// 点数の表示（全員ぶん）。自分は色の枠で分かるようにする
+const rmBoard=()=>{const S=rm.st;return `<div class="vrb" style="--n:${S.players.length}">${S.players.map(p=>`<div class="rp${p.id===S.you?" me":""}${p.on?"":" off"}" data-p="${p.id}"><small>${esc(p.id===S.you?"あなた":p.name)}</small><span class="st"></span><b class="num">${+p.score}</b></div>`).join("")}</div>`};
+const rmMark=(id,text,cls)=>{const e=view.querySelector(`.vrb [data-p="${id}"] .st`);if(e){e.textContent=text;e.className="st "+cls}};
+// サーバーから「○問目」と来たら、その問題を出す。時間は、自分の画面に出たときから計る（通信のおくれで損をしないように）
+async function rmAsk(m){const g=vs,q=g.qs[m.i];if(!q)return;clearTimeout(g.auto);clearInterval(g.timer);
+  while(g.me.length<m.i)g.me.push({k:-1,t:VS_T10,ok:false,pt:0});
+  g.i=m.i;g.done=false;g.shown=false;g.mine=null;vsDraw();(m.said||[]).forEach(id=>rmMark(id,"✔","said"));
+  if(m.mine){g.done=true;g.shown=true;g.mine=m.mine;view.querySelector(".vsq").classList.remove("wait");rmLock(m.mine.k);return}
+  await vsWait(q,2500);if(vs!==g||g.i!==m.i||g.done)return;
+  g.img=q.t==="img"?await vsImg(q.c):null;if(vs!==g||g.i!==m.i||g.done)return;
+  if(q.t==="img"&&!g.img){const v=view.querySelector(".vq");if(v)v.insertAdjacentHTML("beforeend",`<p class="note">絵を読み込めませんでした</p>`)}
+  g.t0=performance.now();g.stage=-1;g.opSaid=false;g.shown=true;
+  const s=view.querySelector(".vsq");if(s)s.classList.remove("wait");
+  vsTick();g.timer=setInterval(vsTick,80)}
+// 自分が答えた：サーバーに送って、ほかの人を待つ（正解かどうかは、全員そろってから見せる）
+function rmLock(k){const b=view.querySelector(`#vch button[data-k="${k}"]`);if(b){b.classList.add("mine");if(!b.querySelector(".vtag.me"))b.insertAdjacentHTML("beforeend",`<i class="vtag me">あなた</i>`)}
+  const box=$("#vch");if(box)box.classList.add("lock");rmMark(rm.pid,"✔","said");
+  $("#vmsg").innerHTML=`<span class="va" role="status"><span>${k<0?"時間切れ…":"答えました"}</span><small>ほかの人を待っています</small></span>`}
+function rmPicked(k,t){vs.mine={k,t};rmSend({t:"ans",i:vs.i,k,tm:t});SND.tap();rmLock(k)}
+// 答え合わせ：全員の答えと点数が届く
+function rmReveal(m){const g=vs,r=rm;clearInterval(g.timer);
+  m.res.forEach(a=>{const p=r.st.players.find(x=>x.id===a.id);if(p)p.score=a.score});r.g.hist[m.i]=m.res;
+  const mine=rmMine(m.res);while(g.me.length<m.i)g.me.push({k:-1,t:VS_T10,ok:false,pt:0});
+  if(g.me.length===m.i){g.me.push(mine);recDay()}g.sm=vsSum(g.me);
+  const drawn=g.i===m.i&&$("#vch");g.done=true;g.shown=true;
+  m.res.forEach(a=>{const e=view.querySelector(`.vrb [data-p="${a.id}"]`);if(!e)return;e.querySelector("b").textContent=a.score;rmMark(a.id,a.ok?"+"+a.pt:a.k<0?"－":"×",a.ok?"ok":"ng")});
+  if(!drawn)return;
+  if(mine.ok)SND.ok();else SND.ng();
+  const q=g.qs[m.i],box=$("#vch");box.classList.remove("lock");box.classList.add("done");view.querySelector(".vsq").classList.remove("wait");
+  [...box.querySelectorAll("button[data-k]")].forEach((b,j)=>{b.classList.remove("mine");if(j===m.ans)b.classList.add("hit");else if(j===mine.k)b.classList.add("miss");
+    if(j===mine.k&&!b.querySelector(".vtag.me"))b.insertAdjacentHTML("beforeend",`<i class="vtag me">あなた</i>`);
+    const others=m.res.filter(a=>a.id!==r.pid&&a.k===j).map(a=>{const p=r.st.players.find(x=>x.id===a.id);return[...(p?p.name:"?")].slice(0,2).join("")});
+    if(others.length)b.insertAdjacentHTML("beforeend",`<i class="vtag op">${esc(others.join("・"))}</i>`);
+    if(q.t==="sec"||q.t==="long")b.querySelector(".bi").insertAdjacentHTML("beforeend",`<i class="vct num">${q.opts[j].ct}<small>秒</small></i>`)});
+  if(q.t==="img"){if(!g.img)vsImg(q.c).then(im=>{if(vs===g&&g.i===m.i){g.img=im;vsMosaic(VS_MOS.length)}});g.stage=VS_MOS.length;vsMosaic(g.stage)}
+  if(q.t==="ab"){const p=$("#vab");if(p){p.firstChild.textContent=q.c.ab;p.lastChild.textContent=""}}
+  $("#vmsg").innerHTML=`<span class="va ${mine.ok?"ok":"ng"}" role="status"><span>${mine.k<0?"時間切れ":mine.ok?"○ 正解":"× 不正解"}</span>${mine.ok?`<span class="pts">+${mine.pt}点</span><small>${(mine.t/10).toFixed(1)}秒</small>`:""}</span><small class="rmnext">${m.last?"結果を出しています…":"次の問題へ…"}</small>`}
+// 対戦が終わった：順位と、全員の1問ごとの結果を出す
+const rmHostHtml=()=>{const S=rm&&rm.st;if(!S)return"";return S.host===S.you?`<button type="button" class="primary" id="rmAgain">もう一度（部屋に戻る）</button>`:`<p class="note">ホストが「もう一度」を押すと、全員で部屋に戻ります。</p>`};
+function rmEnd(m){const g=vs,r=rm;clearTimeout(g.auto);clearInterval(g.timer);r.g.hist=m.hist;
+  const me=m.hist.map(rmMine),sm=vsSum(me),n=m.rank.length,pos=1+m.rank.filter(p=>p.score>sm).length,okT=me.filter(x=>x.ok),avg=okT.length?okT.reduce((s,x)=>s+x.t,0)/okT.length/10:0;
+  const url=VS_URL+"#c="+vsEncode(g.qs,me,g.enc);
+  const S={url,copy:true,label:"𝕏 挑戦状をポストする",post:`⚔️ 早押しクイズの挑戦状\n${sm}点（${n}人の対戦で${pos}位${pos===1?"🏆":""}）\n${me.map(x=>x.ok?"🟢":"🔴").join("")}\nこの記録、超えられる？\n\n同じ${me.length}問で対戦👇 #コンパスCTドリル`};
+  const cell=x=>`<i class="${x.ok?"o":"x"}">${x.ok?x.pt:x.k<0?"－":"×"}</i>`,of=id=>m.hist.map(res=>res.find(a=>a.id===id)||{k:-1,ok:false,pt:0});
+  const row=(q,i)=>{const c=q.t==="long"?q.opts[q.ans]:q.c,x=me[i],o2=q.t==="long"?q.opts[1-q.ans]:null;
+    const what=q.t==="sec"?`CT${q.sec}秒のカードをさがす`:q.t==="long"?`長いほう（もう1枚は ${o2.name} ${o2.ct}秒）`:q.t==="ab"?`効果あて：${q.c.ab}`:VS_Q[q.t].t;
+    return rowHtml(c,`${i+1}問目 ${x.ok?"○ "+(x.t/10).toFixed(1)+"秒":x.k<0?"× 時間切れ":"× 不正解"}・${what}`,!x.ok,c.ct)};
+  setScr("result");track("vs-end-room","友だちと対戦が終わる");
+  view.innerHTML=`<div class="screen m-vs"><h2>結果</h2><p class="note">友だちと対戦・あいことば ${esc(r.code)}</p>
+    <section class="panel vres ${pos===1?"win":""}"><div class="vverd">${pos===1?"1位！":`${pos}位`}<small>${n}人中</small></div>
+      <div class="rml rmrank">${m.rank.map(p=>`<div class="rmp${p.id===r.pid?" me":""}"><span class="num rk">${1+m.rank.filter(x=>x.score>p.score).length}</span><b>${esc(p.name)}</b>${p.id===r.pid?`<span class="pill">あなた</span>`:""}<span class="num sc">${+p.score}<small>点</small></span></div>`).join("")}</div>
+      <div class="vtb"><span></span>${me.map((_,i)=>`<em>${i+1}</em>`).join("")}${m.rank.map(p=>`<span>${esc(p.id===r.pid?"あなた":p.name)}</span>${of(p.id).map(cell).join("")}`).join("")}</div>
+      <p class="note">あなた：正解 ${okT.length} / ${me.length}問${okT.length?`・正解の平均 ${avg.toFixed(1)}秒`:""}</p></section>
+    <div id="rmHost" class="stack">${rmHostHtml()}</div><button type="button" class="sub" data-go="home">部屋を出てホームへ</button>
+    <h3>挑戦状を送る</h3>${shareHtml(S)}
+    <p class="note">ポストやリンクを開いた人は、同じ${me.length}問で、あなたの記録（選んだ答えと速さ）と対戦できます。名前は入りません。</p>
+    <h3>問題と答え</h3><div class="rows">${g.qs.map(row).join("")}</div></div>`;
+  view.querySelectorAll("a.share").forEach(a=>{a.dataset.ev="vs-share";a.dataset.evt="挑戦状をポスト"});
+  $("#vsCopy").onclick=async e=>{const b=e.currentTarget,t=`⚔️ 早押しクイズの挑戦状（${sm}点）この記録、超えられる？\n${url}`;let ok=false;
+    try{await navigator.clipboard.writeText(t);ok=true}catch(err){try{const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();ok=document.execCommand("copy");x.remove()}catch(e2){}}
+    b.textContent=ok?"コピーしました":"コピーできませんでした";track("vs-copy","挑戦状のリンクをコピー")};
+  const d=vsData();if(sm>(+d.best||0)){d.best=sm;store.set("vs",d)}}
+view.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#rmAgain");if(b&&rm){b.disabled=true;rmSend({t:"again"})}});
+// 招待のリンク（…#room=1234）から来たら、あいことばを入れた状態で、はじめの画面を開く
+function rmHash(){const m=/[#&]room=(\d{4})(?:&|$)/.exec(location.hash||"");if(!m||!RM_SERVER||rm)return false;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}if(scr!=="home")home();rmSheet(m[1]);return true}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&rm&&rm.wait){rm.wait=false;rm.tries=0;rmConnect()}});
 // ---- ホームと成績に出す部分 ----
 function vsHomeHtml(){const dl=vsData().daily||{},day=jstDay(),mine=dl[day],st=vsStreak(dl,day);
   return `<div class="vsh"><h3>⚡ 早押しクイズ<small>10問・早く正解するほど高得点</small></h3><div class="tiles m-vs">
     <button type="button" class="tile vt" data-vs="cpu"><span class="ti" aria-hidden="true">🤖</span><b>コンピューターと対戦</b><small>強さを選んで早押し勝負</small></button>
-    <button type="button" class="tile vt" data-vs="daily"><span class="ti" aria-hidden="true">📅</span><b>今日の10問</b><small>${mine?`今日の記録 ${+mine.s}点${st>1?`・${st}日連続`:""}`:"みんな同じ問題に挑戦"}</small></button></div></div>`}
+    <button type="button" class="tile vt" data-vs="daily"><span class="ti" aria-hidden="true">📅</span><b>今日の10問</b><small>${mine?`今日の記録 ${+mine.s}点${st>1?`・${st}日連続`:""}`:"みんな同じ問題に挑戦"}</small></button>
+    ${RM_SERVER?`<button type="button" class="tile vt vw" data-vs="room"><span class="ti" aria-hidden="true">👥</span><span><b>友だちと対戦</b><small>あいことばの部屋で、同時に早押し（2〜4人）</small></span></button>`:""}</div></div>`}
 const vsInboxHtml=()=>vsInbox?`<button type="button" class="newupd vin" id="vsIn"><span class="nb">⚔️</span><span>${vsInbox.bad?"挑戦状を開けませんでした":"挑戦状が届いています"}</span><span class="go">見る ›</span></button>`:"";
 function vsStatsHtml(){const d=vsData(),cpu=d.cpu||{},dl=d.daily||{},ks=Object.keys(dl).sort().reverse().slice(0,7),wl=x=>`${+x.w}勝${+x.l}敗${x.d?+x.d+"分":""}`;
   if(!d.best&&!ks.length)return"";
@@ -1944,7 +2114,7 @@ function applyRemote(d){
 
 vsReadHash();home();
 // ポストのリンク（モードごとの絵）から来た人：そのモードの「はじめる前の画面」を開く。挑戦状のリンクなら、挑戦状を開く
-if(vsInbox)vsInboxSheet();else{const m=/[#&]m=(quiz|flash|up|end)(?:&|$)/.exec(location.hash||"");if(m){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}setup(m[1]);track("mode-link-"+m[1],"ポストのリンクから来た")}}
+if(vsInbox)vsInboxSheet();else if(!rmHash()){const m=/[#&]m=(quiz|flash|up|end)(?:&|$)/.exec(location.hash||"");if(m){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}setup(m[1]);track("mode-link-"+m[1],"ポストのリンクから来た")}}
 </script>
 
 </body></html>
